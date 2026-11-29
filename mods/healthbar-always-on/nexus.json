@@ -4,21 +4,21 @@
   "nexusGame": "crimsondesert",
   "nexusModId": 2406,
   "nexusUrl": "https://www.nexusmods.com/crimsondesert/mods/2406",
-  "pageVersion": "6",
+  "pageVersion": "6.1",
   "sourceStatus": "published-release",
-  "sourceNote": "All three v6 variants update skill data and the compiled HUD. Classic shows one framed bar. Vanilla shows multiple framed bars. Caites shows multiple thin bars. Author-confirmed in game.",
+  "sourceNote": "Classic 6.1 restores native target visibility in the source and compiled HUD. Package and DMM data checks passed. Vanilla and Caites Multitarget v6 were tested in game.",
   "currentFiles": [
     {
-      "fileId": 23843,
-      "name": "Healthbar Classic Single Target v6",
-      "version": "6",
+      "fileId": 24419,
+      "name": "Healthbar Classic Single Target v6.1",
+      "version": "6.1",
       "category": "MAIN",
       "steamBuild": "26949954",
-      "runtimeBehaviorAuthorConfirmed": true,
-      "validation": "Author-tested in game. Distributed functional payloads match the test package byte-for-byte. Readme updated for release.",
-      "sha256": "2637b445b5e4933497a91610733ec57739b005670ff041801223fa85d2a70f32",
-      "bytes": 163218,
-      "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/2406?tab=files&file_id=23843",
+      "runtimeBehaviorAuthorConfirmed": false,
+      "validation": "Packaged HTML and compiled HUD verified against the retail assets. All three DMM character patches applied offline. Target switching and removal on death await in-game confirmation.",
+      "sha256": "d401316f37a8cd3153c47ea42a1659e845f5d6fcd23d4ced1fce45cb732db79a",
+      "bytes": 163395,
+      "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/2406?tab=files&file_id=24419",
       "nexusMd5SearchVerified": true,
       "nexusScanSha256Verified": true,
       "nexusSecurityScanStatus": "cleared"
@@ -225,6 +225,21 @@
       "publishedDownloadSha256Verified": true,
       "nexusSecurityScanStatus": "cleared",
       "compatibilityCheckedOnBuild": "26776744"
+    },
+    {
+      "fileId": 23843,
+      "name": "Healthbar Classic Single Target v6",
+      "version": "6",
+      "category": "MAIN",
+      "steamBuild": "26949954",
+      "runtimeBehaviorAuthorConfirmed": true,
+      "validation": "Author-tested in game. Distributed functional payloads match the test package byte-for-byte. Readme updated for release.",
+      "sha256": "2637b445b5e4933497a91610733ec57739b005670ff041801223fa85d2a70f32",
+      "bytes": 163218,
+      "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/2406?tab=files&file_id=23843",
+      "nexusMd5SearchVerified": true,
+      "nexusScanSha256Verified": true,
+      "nexusSecurityScanStatus": "cleared"
     }
   ],
   "dmmTestedVersion": "5.3.2"

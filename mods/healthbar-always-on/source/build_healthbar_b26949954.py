@@ -30,6 +30,24 @@ def apply(name,h,b,intents):
     return result['pabgh'] or h,result['body']
 def v3(title,ver,desc,name,intents):
     return {'format':3,'format_minor':1,'modinfo':dict(title=title,author='Blablup',version=ver,description=desc),'targets':[dict(file=name+'.pabgb',intents=intents)]}
+VARIANTS = (
+    ('classic', 'Classic Single Target', '6.1'),
+    ('multi', 'Vanilla Multitarget', '6'),
+    ('caites', 'Caites Multitarget', '6'),
+)
+
+
+def classic_markup(retail, styles):
+    # Keep visibility, including the outer gauge wrapper, under game control.
+    # Only the eight rules for the frame, fill and tip come from the mod.
+    paint = re.compile(rb'(?m)^\.headup-hp-stat-gauge-[\w.-]+ \{[^{}\r\n]+\}')
+    original = paint.findall(retail)
+    framed = paint.findall(styles)
+    assert len(original) == len(framed) == 8
+    assert [r.split(b' {')[0] for r in original] == [r.split(b' {')[0] for r in framed]
+    return replace(retail, zip(original, framed))
+
+
 def stage():
     h,b,side=table('skill'); skills=Table(b,h)
     target=skills.require(1201,'Passive_Player_BasicSkill')
@@ -63,15 +81,17 @@ def stage():
     source=A/'ui-input'/UI;source.mkdir(parents=True,exist_ok=True)
     (source/'subtitletagview.html').write_text(html[:m.start(2)]+'__INLINE_HEALTHBAR_STYLE__'+html[m.end(2):],encoding='utf8')
     (source/'subtitletagview.css').write_text(m[2],encoding='utf8')
-    for variant,label in [('classic','Classic Single Target'),('multi','Vanilla Multitarget'),('caites','Caites Multitarget')]:
+    for variant, label, version in VARIANTS:
         out,styles=healthbar_ui(A/'ui-input',variant)
-        out=out.replace(b'__INLINE_HEALTHBAR_STYLE__',styles.decode('utf-8-sig').encode())
+        if variant == 'classic':
+            out = classic_markup((current / (UI + 'subtitletagview.html')).read_bytes(), styles)
+        else:
+            out=out.replace(b'__INLINE_HEALTHBAR_STYLE__',styles.decode('utf-8-sig').encode())
         assert b'<style>' in out and b'ShowHPBuffTag="CheckShowHP"' in out
         desc='Always-on enemy health bars for game 2.06.00.'
-        files={'Healthbar.json':enc(v3('Healthbar - '+label,'6',desc,'characterinfo',intents)),
+        files={'Healthbar.json':enc(v3('Healthbar - '+label,version,desc,'characterinfo',intents)),
                'files/'+BIN+'skill.staticinfobody':nb,'files/'+BIN+'skill.staticinfoheader':nh,
-               'files/'+UI+'subtitletagview.html':out,
-               'README.txt':('Healthbar '+label+' v6 | Steam 26949954 | DMM 5.3.2\nClose the game and unmount. Replace the previous Healthbar and use only one style. Import the complete ZIP, enable, mount and restart. '+('Disable any previous multitarget helper.' if variant=='classic' else 'Enable the included Healthbar Multitarget under ASI Mods.')+'\n').encode()}
+               'files/'+UI+'subtitletagview.html':out}
         staging=A/'healthbar'/variant
         for n,data in files.items():
             path=staging/n;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
@@ -109,32 +129,37 @@ def replace(data,pairs):
     for before,after in pairs:
         pos(data,before);data=data.replace(before,after,1)
     return data
+def multitarget_nodes(nodes):
+    pairs=[]
+    for seq in [('!cpp-none','cpp-head-up','fit-all','no-pickable'),('!cpp-none','headup-hp-stat-wrap')]:
+        pairs.append((strings(seq),strings(seq[1:])))
+    pairs.append(attributes(nodes,('selector-show-layer-list','#HPGauge')))
+    pairs.append(attributes(nodes,('selector-show-layer-list','.cpp-head-up')))
+    edits=sorted((pos(nodes,old),old,new) for old,new in pairs)
+    cur=0; rebuilt=bytearray();undo=[]
+    for i,old,new in edits:
+        assert cur<=i
+        rebuilt+=nodes[cur:i];undo.append((len(rebuilt),old,new));rebuilt+=new;cur=i+len(old)
+    rebuilt+=nodes[cur:];check=bytearray(rebuilt)
+    for i,old,new in reversed(undo):
+        assert check[i:i+len(new)]==new
+        check[i:i+len(new)]=old
+    assert check==nodes and rebuilt.count(string('#HPGauge'))==1
+    assert string('.cpp-head-up') not in rebuilt
+    return rebuilt
+
+
 def compile_styles():
     root=current/'0012/ui/bin__'; doc='subtitletagview_game.uibinary';parts='subtitletagview_component_game.uibinary'
     original=(root/doc).read_bytes(); nodes=(root/parts).read_bytes()
     retail=(current/(UI+'subtitletagview.html')).read_bytes()
     style=lambda markup:re.search(rb'<style>(.*?)</style>',markup,re.S)[1]
     oldcss=style(retail);pos(original,string(oldcss))
-    for k,label in [('classic','Classic Single Target'),('multi','Vanilla Multitarget'),('caites','Caites Multitarget')]:
+    for k, label, version in VARIANTS:
         staged=A/'healthbar'/k;html=(staged/'files'/UI/'subtitletagview.html').read_bytes()
         css=style(html);out=replace(original,[(string(oldcss),string(css))])
         assert out.replace(string(css),string(oldcss),1)==original
-        pairs=[]
-        for seq in [('!cpp-none','cpp-head-up','fit-all','no-pickable'),('!cpp-none','headup-hp-stat-wrap')]:
-            pairs.append((strings(seq),strings(seq[1:])))
-        pairs.append(attributes(nodes,('selector-show-layer-list','#HPGauge')))
-        if k!='classic':pairs.append(attributes(nodes,('selector-show-layer-list','.cpp-head-up')))
-        edits=sorted((pos(nodes,old),old,new) for old,new in pairs)
-        cur=0; rebuilt=bytearray();undo=[]
-        for i,old,new in edits:
-            assert cur<=i
-            rebuilt+=nodes[cur:i];undo.append((len(rebuilt),old,new));rebuilt+=new;cur=i+len(old)
-        rebuilt+=nodes[cur:];check=bytearray(rebuilt)
-        for i,old,new in reversed(undo):
-            assert check[i:i+len(new)]==new
-            check[i:i+len(new)]=old
-        assert check==nodes and rebuilt.count(string('#HPGauge'))==1
-        assert (string('.cpp-head-up') in rebuilt)==(k=='classic')
+        rebuilt = nodes if k == 'classic' else multitarget_nodes(nodes)
         dest=staged/'files/0012/ui/bin__';dest.mkdir(exist_ok=True,parents=True)
         (dest/doc).write_bytes(out);(dest/parts).write_bytes(rebuilt)
         files={p.relative_to(staged).as_posix():p.read_bytes() for p in staged.rglob('*') if p.is_file()}
@@ -145,7 +170,7 @@ def compile_styles():
         files['README.txt']=(HERE/'profiles/b26949954'/('README-'+k+'.txt')).read_bytes().replace(b'\r\n',b'\n')
         hashes=json.loads((HERE/'profiles/b26949954'/('members-'+k+'.json')).read_text())
         assert set(hashes)==set(files) and all(sha(raw)==hashes[name] for name,raw in files.items() if not name.endswith('.asi'))
-        archive(D/('Healthbar - '+label+' v6.zip'),files)
+        archive(D / f'Healthbar - {label} v{version}.zip', files)
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
