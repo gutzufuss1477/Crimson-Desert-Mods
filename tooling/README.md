@@ -1,3 +1,9 @@
+## Alden Shop and Mining Helmet for Steam 27031466
+
+Mining Helmet builds with its existing source/src/build.cmd. For each Alden edition, run native/prepare_b27031466.py with the same inputs as the 26949954 native build below and execute build_runtime.cmd in its output folder. The hotfix uses the same clean buy UI and 26776744 UI fixtures.
+
+Run source/build_data_b27031466.py with --variant regular or dlc, --current pointing to the latest extracted game groups, --previous pointing to the matching 26949954 release ZIP (Nexus file 23837 or 23839), --parser pointing to a compatible dmm_parser.pyd, --asi pointing to the new category helper, and --output pointing to the desired ZIP. This step updates the Traditional Chinese localization and packages the edition-specific manifest and helper.
+
 ## Build 26949954 · Crimson Desert 2.06.00
 
 Use the x64 MSVC toolchain. Bank and Mining build with their respective source/src/build.cmd scripts. Use source/native/build.cmd for Healthbar. For the two mount variants, run tooling/prepare_mount_fixture_b26949954.py with --exe pointing to the installed game executable. Then run tooling/build_allstats_204.cmd and tooling/build_speed_204.cmd. Steelheart's field patch is in its steelheart-v12 recipe directory.

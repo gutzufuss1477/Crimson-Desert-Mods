@@ -1,0 +1,11 @@
+{
+  "format": "crimson_browser_mod_v1",
+  "id": "AldenShop",
+  "title": "Alden Shop No DLC",
+  "author": "Blablup",
+  "version": "17.3.12",
+  "enabled": true,
+  "priority": 1,
+  "files_dir": "files",
+  "description": "Alden Shop No DLC for Crimson Desert 2.06.01 (Steam 27031466). 605 offers, category tabs and 1 Copper catalog prices."
+}

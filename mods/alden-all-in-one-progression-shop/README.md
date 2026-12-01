@@ -1,12 +1,12 @@
-**Alden Shop DLC 17.4.14 / No DLC 17.3.11**
-Author-tested in game on Crimson Desert 2.06.00, Steam build 26949954, with DMM 5.3.2. Both editions use the updated shop UI format. This fixes a black screen that could appear before the main menu.
+**Alden Shop DLC 17.4.15 / No DLC 17.3.12**
+Tested in game on Crimson Desert 2.06.01 (Steam build 27031466) with DMM 5.5.0. Both editions update category selection and catalog pricing for this build and preserve the hotfix translations for Traditional Chinese.
 
 [Support my mods on Ko-fi](https://ko-fi.com/gutzufuss) — optional support helps me keep making updates.
 
 **Choose one complete package**
 
-- **DLC 17.4.14** requires Charting the Unknown. It includes 839 offers across nine categories plus All, including 234 expansion offers.
-- **No DLC 17.3.11** includes 605 base-game offers across eight categories plus All. You can use it with the expansion installed.
+- **DLC 17.4.15** requires Charting the Unknown. It includes 839 offers across nine categories plus All, including 234 expansion offers.
+- **No DLC 17.3.12** includes 605 base-game offers across eight categories plus All. You can use it with the expansion installed.
 
 Each ZIP includes the shop and its matching Alden Category Tabs helper.
 
@@ -20,9 +20,9 @@ Original preserves Alden's 40 native offers, stocks and unlock/restock condition
 **Install or update in DMM**
 Requires an x64 ASI loader, DMM runtime and the [Microsoft Visual C++ v14 x64 runtime](https://aka.ms/vc14/vc_redist.x64.exe). Choose the DLC file for the expansion catalog or No DLC for the base-game catalog. You can use No DLC with the expansion installed.
 
-- Close the game and unmount in DMM. Remove the previous Alden edition, its old price component and its matching helper.
-- Import one complete ZIP. Enable the shop under Mods and the included Alden Category Tabs under ASI Mods.
-- Mount, restart and open Alden. Both categories and prices are provided by this install.
+1. Close the game and unmount in DMM. Remove the previous Alden edition, its old price component and its matching helper.
+2. Import one complete ZIP. Enable the shop under Mods and the included Alden Category Tabs under ASI Mods.
+3. Mount, restart and open Alden. Both categories and prices are provided by this install.
 
 
 **Prices and compatibility**
@@ -40,4 +40,4 @@ Close the game, unmount, disable/remove the shop and its category helper, then r
 Blablup / gutzufuss1477. Developed with AI assistance. MIT; MinHook license included.
 [Source, release notes and checksums on GitHub](https://github.com/gutzufuss1477/Crimson-Desert-Mods).
 
-[Build 26949954 downloads and checksums](../../releases/mods-b26949954.md)
+[Steam 27031466 release notes and downloads](../../releases/mods-b27031466.md)

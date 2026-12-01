@@ -1,3 +1,7 @@
+## 1 December 2026 · Steam 27031466
+
+DLC 17.4.15 and No DLC 17.3.12 update category selection and 1 Copper catalog prices for the hotfix. Both editions preserve the three Traditional Chinese localization fixes from the game update. Tested in game on Crimson Desert 2.06.01 (Steam build 27031466) with DMM 5.5.0.
+
 ## 27 November 2026 · Steam 26949954
 
 DLC 17.4.14 and No DLC 17.3.11 update category selection and 1 Copper catalog prices for 2.06.00. Both include the fix for the black screen before the main menu.

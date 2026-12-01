@@ -1,4 +1,4 @@
-#include "../../../../../tooling/native/mining_26949954.hpp"
+#include "../../../../../tooling/native/mining_27031466.hpp"
 namespace cd { inline Addresses mining_addresses; }
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
@@ -20,7 +20,7 @@ namespace cd { inline Addresses mining_addresses; }
 
 // Standalone build. No FullMode/ore_only/direct_bridge implementation linked.
 namespace auto34 {
-constexpr char Version[]="1.6.0-test";
+constexpr char Version[]="1.6.1-test";
 constexpr uint32_t On=1417341355,Off=652747463,MineKey=1001881;
 constexpr uint16_t MineIndex=2502;
 constexpr size_t MaxTargets=2048;

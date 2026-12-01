@@ -1,0 +1,47 @@
+[
+  {
+    "previous": 23837,
+    "mod": 2066,
+    "name": "Alden Shop No DLC 17.3.12",
+    "version": "17.3.12",
+    "category": "OPTIONAL",
+    "archive": "Alden_Shop_No_DLC_17.3.12.zip",
+    "sha256": "65478270f7d7897b57c137284716a2e5e502b48067312bb1fa9ee84845d1bb06",
+    "bytes": 4681249,
+    "fileId": 24946,
+    "scan": "cleared",
+    "nexusScanSha256Verified": true,
+    "md5": "68f0a3567e91a777168f30d416eca29f",
+    "url": "https://www.nexusmods.com/crimsondesert/mods/2066?tab=files&file_id=24946"
+  },
+  {
+    "previous": 23839,
+    "mod": 2066,
+    "name": "Alden Shop DLC 17.4.15",
+    "version": "17.4.15",
+    "category": "MAIN",
+    "archive": "Alden_Shop_DLC_17.4.15.zip",
+    "sha256": "052e66f47512e30b79cfce3ef91ce4ff958b50621628faa76046a73a261262e3",
+    "bytes": 4687482,
+    "fileId": 24947,
+    "scan": "cleared",
+    "nexusScanSha256Verified": true,
+    "md5": "6d9d84b3f4bd79fc9cd363926f10a5d4",
+    "url": "https://www.nexusmods.com/crimsondesert/mods/2066?tab=files&file_id=24947"
+  },
+  {
+    "previous": 23846,
+    "mod": 3586,
+    "name": "Mining Helmet Always On 1.6.1",
+    "version": "1.6.1",
+    "category": "MAIN",
+    "archive": "Mining_Helmet_Always_On_1.6.1.zip",
+    "sha256": "3facbe6184986e83879f7e85f18d5e418a333cc560651fbe4f865fa8b2612b7d",
+    "bytes": 143041,
+    "fileId": 24948,
+    "scan": "cleared",
+    "nexusScanSha256Verified": true,
+    "md5": "27584e6e578e71682ca8adea0db387b4",
+    "url": "https://www.nexusmods.com/crimsondesert/mods/3586?tab=files&file_id=24948"
+  }
+]

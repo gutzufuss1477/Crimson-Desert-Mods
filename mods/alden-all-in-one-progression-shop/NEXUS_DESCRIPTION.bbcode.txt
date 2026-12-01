@@ -1,12 +1,12 @@
-[b]Alden Shop DLC 17.4.14 / No DLC 17.3.11[/b]
-Author-tested in game on Crimson Desert 2.06.00, Steam build 26949954, with DMM 5.3.2. Both editions use the updated shop UI format. This fixes a black screen that could appear before the main menu.
+[b]Alden Shop DLC 17.4.15 / No DLC 17.3.12[/b]
+Tested in game on Crimson Desert 2.06.01 (Steam build 27031466) with DMM 5.5.0. Both editions update category selection and catalog pricing for this build and preserve the hotfix translations for Traditional Chinese.
 
 [url=https://ko-fi.com/gutzufuss]Support my mods on Ko-fi[/url] — optional support helps me keep making updates.
 
 [b]Choose one complete package[/b]
 [list]
-[*][b]DLC 17.4.14[/b] requires Charting the Unknown. It includes 839 offers across nine categories plus All, including 234 expansion offers.
-[*][b]No DLC 17.3.11[/b] includes 605 base-game offers across eight categories plus All. You can use it with the expansion installed.
+[*][b]DLC 17.4.15[/b] requires Charting the Unknown. It includes 839 offers across nine categories plus All, including 234 expansion offers.
+[*][b]No DLC 17.3.12[/b] includes 605 base-game offers across eight categories plus All. You can use it with the expansion installed.
 [/list]
 Each ZIP includes the shop and its matching Alden Category Tabs helper.
 
