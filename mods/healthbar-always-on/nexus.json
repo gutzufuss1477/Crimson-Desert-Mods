@@ -19,8 +19,9 @@
       "bytes": 261099,
       "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/2406?tab=files&file_id=25444",
       "nexusMd5SearchVerified": true,
-      "nexusScanSha256Verified": false,
-      "nexusSecurityScanStatus": "unverified"
+      "nexusScanSha256Verified": true,
+      "nexusSecurityScanStatus": "cleared",
+      "nexusScanCheckedOn": "2026-12-03"
     },
     {
       "fileId": 25445,
@@ -34,7 +35,8 @@
       "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/2406?tab=files&file_id=25445",
       "nexusMd5SearchVerified": true,
       "nexusScanSha256Verified": false,
-      "nexusSecurityScanStatus": "unverified"
+      "nexusSecurityScanStatus": "unverified",
+      "nexusScanCheckedOn": "2026-12-03"
     },
     {
       "fileId": 25446,
@@ -48,7 +50,8 @@
       "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/2406?tab=files&file_id=25446",
       "nexusMd5SearchVerified": true,
       "nexusScanSha256Verified": true,
-      "nexusSecurityScanStatus": "cleared"
+      "nexusSecurityScanStatus": "cleared",
+      "nexusScanCheckedOn": "2026-12-03"
     }
   ],
   "archivedFiles": [
