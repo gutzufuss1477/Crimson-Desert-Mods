@@ -5,7 +5,9 @@
 void require(bool condition,const char* message) {
     if(!condition) { std::fprintf(stderr,"FAIL: %s\n",message); std::exit(1); }
 }
+#include "death_tests.hpp"
 int main() {
+    death_test::run();
     using namespace healthbar;
     require(identify_ui(singleHash,"")==UiMode::single,"single HTML");
     require(identify_ui(framedHash,"")==UiMode::framed,"framed HTML");

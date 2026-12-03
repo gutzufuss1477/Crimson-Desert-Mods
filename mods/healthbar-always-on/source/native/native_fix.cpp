@@ -1,4 +1,4 @@
-// Healthbar NativeFix2: distinct framed/compact UI variants; same tested native patch.
+// Single- and multitarget enemy HP bars with per-actor death cleanup.
 // Copyright (c) 2026 Blablup. MIT.
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
@@ -19,9 +19,9 @@ constexpr uint8_t Context[]={0x8b,0x43,0x04,0x39,0x86,0xa4,0x01,0x00,0x00,0x75,0
 constexpr uint8_t UpdateHead[]={0x48,0x89,0x5c,0x24,0x08,0x55,0x56,0x57,0x41,0x54,0x41,0x55,0x41,0x56,0x41,0x57};
 cd::Addresses addresses;
 enum class UiMode { unsupported, single, compact, framed };
-constexpr char singleHash[]="29f93032c459a0c96a40e573a54f0e0954109ae7e64ff538659a0e6b5a09f9a7";
-constexpr char framedHash[]="77f883a8f45b0784d514b8cb2d3eaf791a1a17f1fed0b040ce12cabd57e84a79";
-constexpr char compactHash[]="2340961d36f1e14a4556c996eefc38d6b5d4bc06c7a1f303af40e9c0c7523336";
+#include "death_profile.hpp"
+UiMode installedMode=UiMode::unsupported;
+cd::Image gameImage;
 UiMode identify_ui(const char* html, const char* css) {
     if (*css) return UiMode::unsupported;
     if (std::strcmp(html,singleHash)==0) return UiMode::single;
@@ -52,6 +52,14 @@ bool read(uintptr_t p,void* dest,size_t bytes) {
     __except(EXCEPTION_EXECUTE_HANDLER) { return false; }
 }
 template<class T> bool value(uintptr_t p,T& result) { return read(p,&result,sizeof(result)); }
+#include "death_visibility.hpp"
+bool actor_registry_ready() {
+    uintptr_t manager{},registry{};
+    return value(base+ActorManagerSlot,manager) && manager && value(manager+0x30,registry) && registry;
+}
+bool game_predicate(uintptr_t p) {
+    return p>=base && p-base<gameImage.size && gameImage.range(static_cast<uint32_t>(p-base),1,IMAGE_SCN_MEM_EXECUTE);
+}
 
 // One aligned eight-byte CAS changes only the two-byte JNE to NOP/NOP.
 // No torn branch displacement; the six adjacent instruction bytes stay intact.
@@ -104,7 +112,7 @@ void snapshot(uintptr_t root,uint64_t frame) {
 
 void __fastcall update_hook(uintptr_t root) {
     int expected=0;
-    if(patchState.compare_exchange_strong(expected,1)) {
+    if(installedMode!=UiMode::single && patchState.compare_exchange_strong(expected,1)) {
         uint8_t bytes[sizeof(Context)]{};
         const bool ok=read(base+ContextRva,bytes,sizeof(bytes)) &&
             std::memcmp(bytes,Context,sizeof(bytes))==0 && patch_word(base+WordRva);
@@ -113,7 +121,16 @@ void __fastcall update_hook(uintptr_t root) {
                  "REFUSED: live branch guard or atomic patch failed; original behavior retained");
     }
     original(root); // Exactly once, with all native eligibility and cleanup paths.
-    snapshot(root,frames.fetch_add(1)+1);
+    const auto frame=frames.fetch_add(1)+1;
+    const auto removed=hide_defeated_bars(root);
+    static unsigned messages{};
+    if(removed && messages<20) {
+        ++messages;
+        char line[116];
+        _snprintf_s(line,sizeof(line),_TRUNCATE,"HUD frame %llu: hid %u defeated or removed enemy gauges",frame,removed);
+        log(line);
+    }
+    if(frame<=2 || frame%300==0) snapshot(root,frame);
 }
 
 bool matching_file(const wchar_t* path,const char* expected) {
@@ -157,7 +174,7 @@ DWORD WINAPI initialize(void*) {
     const std::wstring logPath=std::wstring(modulePath)+L".log";
     logfile=CreateFileW(logPath.c_str(),GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,
         CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);
-    log("Healthbar v5 test; structural resolver; baseline Steam 26636972");
+    log("Healthbar Visibility 6.2 / Steam 27031466");
     const wchar_t* leaf=wcsrchr(exe,L'\\');
     if(!leaf || _wcsicmp(leaf+1,L"CrimsonDesert.exe")) {
         log("REFUSED: wrong executable name"); return 2;
@@ -165,16 +182,28 @@ DWORD WINAPI initialize(void*) {
     const std::wstring directory(exe,static_cast<size_t>(leaf-exe+1));
     const UiMode mode=mounted_ui(directory);
     if(mode==UiMode::unsupported) { log("REFUSED: mounted UI hashes not supported"); return 3; }
-    if(mode==UiMode::single) { log("CLASSIC SINGLE TARGET: no native patch or hook installed"); return 0; }
-    log(mode==UiMode::framed ? "MODE: Vanilla Multitarget, classic framed bars" : "MODE: Caites/legacy UIFix2, compact thin bars");
+    if(!matching_file(exe,gameHash)) { log("REFUSED: unsupported game build"); return 4; }
+    installedMode=mode;
+    log(mode==UiMode::single ? "MODE: Classic Single Target" : mode==UiMode::framed ? "MODE: Vanilla Multitarget" : "MODE: Caites Multitarget");
     base=reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));
-    cd::Image image;
-    if(!cd::loaded_image(image) || !addresses.resolve(image,cd::healthbar_plan)) {
+    if(!cd::loaded_image(gameImage) || !addresses.resolve(gameImage,cd::healthbar_plan)) {
         log(addresses.failure);return 4;
     }
     UpdateRva=addresses.rva(0xedfc10);SlotRva=addresses.rva(0x59ea750);
     HeadUpVtableRva=addresses.rva(0x59ec0e8);ContextRva=addresses.rva(0xedfdca);
     WordRva=addresses.rva(0xedfdd0);
+    uintptr_t hideMethod{};
+    for(const auto& guard:deathGuards) {
+        uint8_t live[sizeof(guard.bytes)]{};
+        if(!read(base+guard.rva,live,sizeof(live)) || std::memcmp(live,guard.bytes,sizeof(live))) {
+            log("REFUSED: actor or gauge code differs");return 4;
+        }
+    }
+    if(HeadUpVtableRva!=HeadType || !value(base+GaugeType+0x28,hideMethod) || hideMethod!=base+HideRva) {
+        log("REFUSED: gauge identity or hide callback differs");return 4;
+    }
+    death={reinterpret_cast<LookupActor>(base+LookupRva),reinterpret_cast<ReleaseActor>(base+ReleaseRva),
+           reinterpret_cast<HideGauge>(hideMethod),base+HeadType,base+GaugeType,game_predicate,actor_registry_ready};
 
     uint8_t bytes[sizeof(Context)]{},head[sizeof(UpdateHead)]{};
     uintptr_t slot{};

@@ -1,3 +1,9 @@
+## Healthbar 6.2 for Steam 27031466
+
+From `mods/healthbar-always-on/source`, run `native/build.cmd` with the x64 MSVC toolchain. It runs the target-selection and death tests and builds `native/out/Healthbar Visibility.asi`.
+
+Run `python build_healthbar_b27031466.py --previous PREVIOUS_ZIP --retail HUD_DIR --helper "native/out/Healthbar Visibility.asi" --output RELEASE_ZIP` once per variant. Use the archived Classic 6.1 (Nexus file 24419), Vanilla Multitarget 6 (23845) or Caites Multitarget 6 (23844) ZIP. Place the clean build 27031466 files `subtitletagview.html`, `subtitletagview_game.uibinary` and `subtitletagview_component_game.uibinary` together in HUD_DIR. The recipe checks the input hashes. For the older 26949954 helper, use the source at tag `healthbar-classic-v6.1`.
+
 ## Alden Shop and Mining Helmet for Steam 27031466
 
 Mining Helmet builds with its existing source/src/build.cmd. For each Alden edition, run native/prepare_b27031466.py with the same inputs as the 26949954 native build below and execute build_runtime.cmd in its output folder. The hotfix uses the same clean buy UI and 26776744 UI fixtures.

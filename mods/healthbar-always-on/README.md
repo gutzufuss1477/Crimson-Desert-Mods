@@ -1,36 +1,30 @@
-**Healthbar Always On | Classic Single Target 6.1 and Multitarget 6**
-For Crimson Desert 2.06.00, Steam build 26949954, and DMM 5.3.2.
+# Healthbar Always On 6.2
 
-[Support my mods on Ko-fi](https://ko-fi.com/gutzufuss) — optional support helps me keep making updates.
+Crimson Desert 2.06.01 · Steam build 27031466 · DMM 5.5.0
 
-**Choose ONE of three distinct variants**
+Health bars close when an enemy dies, even while its body is still visible. Both Multitarget styles keep bars on other living enemies when you switch targets. Classic follows the game's single-target selection.
 
-- **Vanilla Multitarget:** classic red bars with a dark frame; multiple enemies. ASI helper included.
-- **Classic Single Target 6.1** uses the game's target visibility rules and draws a framed red bar. Install it as a regular DMM mod.
-- **Caites Multitarget:** compact thin red bars without the thick frame; multiple enemies. ASI helper included.
+## Downloads
 
-Multitarget keeps bars when switching targets and retains native removal when enemies die.
+Choose one complete DMM ZIP on Nexus Mods.
 
-**Installation — one ZIP through DMM**
+- [Classic Single Target](https://www.nexusmods.com/crimsondesert/mods/2406?tab=files&file_id=25444) — A framed red health bar follows the selected enemy.
+- [Caites Multitarget](https://www.nexusmods.com/crimsondesert/mods/2406?tab=files&file_id=25445) — Thin red health bars stay visible on multiple living enemies as you switch targets.
+- [Vanilla Multitarget](https://www.nexusmods.com/crimsondesert/mods/2406?tab=files&file_id=25446) — Framed red health bars stay visible on multiple living enemies as you switch targets.
 
-- Close the game, unmount and remove the previous Healthbar variant in DMM.
-- Import the complete ZIP for your chosen variant. No manual game-folder copying is required.
-- Enable the Healthbar data mod. For either Multitarget style, also enable the included Healthbar Multitarget under ASI Mods; DMM may leave its checkbox off after import.
-- Keep the existing ASI loader and DmmRuntime.asi, mount and restart.
+## Install or update
 
-Use only one data variant and one helper copy. Disable/remove the Multitarget helper when selecting Classic. Remove old manual NativeFix/Healthbar ASIs when migrating to DMM. To uninstall, disable/remove the data and helper, then remount.
+1. Close the game and unmount in DMM. Remove the previous Healthbar variant. Disable the old Healthbar Multitarget entry under ASI Mods, or remove your manually installed copy of that helper.
+2. Import one ZIP. Enable the variant under **Mods** and **Healthbar Visibility** under **ASI Mods**. Every variant includes the helper, including Classic.
+3. Keep the working ASI loader and DmmRuntime.asi enabled, mount and restart.
 
-**Classic Single Target 6.1**
+Removal on death was confirmed in game with Multitarget. Classic passed automated single-target and death checks. All three release packages contain the same functional files as their respective test packages.
 
-Classic 6.1 restores the game's original visibility rules for the enemy health bar and its parent HUD element. This addresses reports of multiple framed bars after switching targets. The frame and red fill are preserved. Package checks passed on build 26949954. Target switching and removal on death still await in-game confirmation for 6.1.
 
-**What changed in v6**
-All three packages include the updated character and skill data, HUD markup and compiled HUD resources used by game 2.06.00. Both Multitarget variants include the updated target-selection helper. Other mods that replace the same skill or health-bar HUD can conflict. Future changes to these assets may require another release.
+The helper checks the game build at startup. A game update may require a new version. Other mods that replace the same skill or HUD files can conflict. To uninstall, remove the variant and Healthbar Visibility in DMM, then remount.
 
-**Credits**
-Blablup / gutzufuss1477. Thanks to [Caites](https://www.nexusmods.com/profile/Caites) for [Persistent HP Bars](https://www.nexusmods.com/crimsondesert/mods/2409), the original multitarget work/inspiration and compact presentation, and to the community testers.
-[Source, release notes and checksums on GitHub](https://github.com/gutzufuss1477/Crimson-Desert-Mods).
+## Credits
 
-[Download Classic Single Target v6.1 on Nexus Mods](https://www.nexusmods.com/crimsondesert/mods/2406?tab=files&file_id=24419)
+Blablup / gutzufuss1477. Thanks to Caites for the original multitarget work and compact presentation, and to the community testers. [Persistent HP Bars by Caites](https://www.nexusmods.com/crimsondesert/mods/2409)
 
-[Build 26949954 downloads and checksums](../../releases/mods-b26949954.md)
+[Support my mods on Ko-fi](https://ko-fi.com/gutzufuss) · [Release notes and checksums](../../releases/healthbar-v6.2.md)
