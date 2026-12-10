@@ -41,7 +41,7 @@ void node(uintptr_t nodes,uintptr_t bucket,uint32_t index,uintptr_t nodeAddress,
 mh34::View fixture() {
     memory.clear(); writes.clear();
     set(Root+0x20,Manager); set(Manager+0x1288,uintptr_t{0x21000}); set(0x21000+0x160,uintptr_t{0x22000});
-    set(0x22000+0x580,Groups); set(Image+0x70cdc60,Pool); set(Pool+0x58,Names);
+    set(0x22000+0x588,Groups); set(Image+0x70cdc60,Pool); set(Pool+0x58,Names);
     map(Groups,0x51000,0x52000,1); name(1,"GlobalMaterialGlobalParameter_Common",0x53000);
     node(0x52000,0x51000,0,0x54000,1,Group);
     reserve(Group,0x100); reserve(Buffer,484); set(Group+0x78,Buffer); set(Group+0x80,uint32_t{484});
@@ -93,6 +93,10 @@ alignas(16) std::array<uint8_t,0x700> generic{};
 alignas(16) std::array<uint8_t,0x100> mode{};
 unsigned releases{},enqueues{},effects{};
 std::array<uint8_t,0xe8> sent{};
+constexpr uint16_t MineIndex=3; // Deliberately different from retail order.
+std::array<uint8_t,0x28> effectRegistry{};
+std::array<uint8_t,4*48> effectEntries{};
+uintptr_t registryAddress{};
 template<class T,size_t N> void field(std::array<uint8_t,N>& a,size_t off,T v) { std::memcpy(a.data()+off,&v,sizeof(v)); }
 auto34::Ref* __fastcall lookup(uintptr_t,auto34::Ref* ref,uint32_t id,uintptr_t) {
     if(id==99 || id==111) { ref->actor=reinterpret_cast<uintptr_t>(actor.data()); ref->acquired=1; } return ref;
@@ -107,6 +111,12 @@ uint32_t* __fastcall effect(void*,uint32_t* result,const void*,const void*) { ++
 auto34::Identity setupNative() {
     using namespace auto34;
     base=Image; ready=true; releases=enqueues=effects=0; targets={};
+    registryAddress=reinterpret_cast<uintptr_t>(effectRegistry.data());
+    effectRegistrySlot=reinterpret_cast<uintptr_t>(&registryAddress);
+    field(effectRegistry,0x18,reinterpret_cast<uintptr_t>(effectEntries.data()));
+    field(effectRegistry,0x20,uint32_t{4});
+    field(effectEntries,48*MineIndex,MineKey);
+    assert(isMiningEffect(MineIndex) && !isMiningEffect(2) && !isMiningEffect(4) && !isMiningEffect(0xffff));
     actor={}; parts={}; generic={}; mode={};
     field(actor,0x60,uint32_t{99}); field(actor,0x90,uint32_t{111}); field(actor,0x68,reinterpret_cast<uintptr_t>(parts.data()));
     field(parts,0x30,reinterpret_cast<uintptr_t>(generic.data())); field(parts,0x178,reinterpret_cast<uintptr_t>(mode.data()));
@@ -114,6 +124,26 @@ auto34::Identity setupNative() {
     field(mode,0,Image+0x590f028); field(mode,0x30,uint16_t{0xffff}); field(mode,0x48,uint16_t{0xffff});
     lookupActor=lookup; lookupPlayer=player; modeOwner=player; releaseRef=release; eventInit=init; enqueueOriginal=enqueue; effectOriginal=effect;
     Identity id{}; assert(identify(reinterpret_cast<uintptr_t>(generic.data()),id)); return id;
+}
+void nearbyCacheLayout() {
+    using namespace auto34;
+    const auto id=setupNative();
+    std::array<uint8_t,0xd0> root{};
+    std::array<uint8_t,0x310> cache{};
+    std::array<uint8_t,0x28> entry{};
+    uintptr_t holder=reinterpret_cast<uintptr_t>(cache.data());
+    field(root,0xc8,reinterpret_cast<uintptr_t>(&holder));
+    field(cache,0x2f8,reinterpret_cast<uintptr_t>(entry.data()));
+    field(cache,0x300,uint32_t{1});
+    field(entry,8,id.actor);
+    field(entry,0x20,16.0f);
+    nearbyCache=[](uintptr_t,uintptr_t){};
+    const auto rootAddress=reinterpret_cast<uintptr_t>(root.data());
+    scan(rootAddress,0x1234,id.actor,111,1000);
+    assert(!find(id));
+    field(cache,0x308,uint8_t{1});
+    scan(rootAddress,0x1234,id.actor,111,1000);
+    assert(find(id) && find(id)->seen==1000 && find(id)->distance2==16.0f);
 }
 void lifecycle() {
     using namespace auto34;
@@ -516,14 +546,14 @@ void groupRange() {
         record=before;record[DefaultOffset]=flag;const auto saved=record;
         onRead(nullptr,record.data());assert(record==saved);
     }
-    record=before;field(record,4,uint32_t{782}); const auto wrongIndex=record;
-    onRead(nullptr,record.data());assert(record==wrongIndex);
+    record=before;field(record,4,uint32_t{868}); // DLC ordinal for the same group.
+    onRead(nullptr,record.data());std::memcpy(&level,record.data()+LevelOffset,4);assert(level==7);
     record=before;groupNativeResult=0;
     assert(onRead(nullptr,record.data())==0 && record==before);
     groupNativeResult=1;assert(onRead(nullptr,nullptr)==1);
     auto* inaccessible=VirtualAlloc(nullptr,4096,MEM_RESERVE|MEM_COMMIT,PAGE_NOACCESS);
     assert(inaccessible && onRead(nullptr,inaccessible)==1);
-    VirtualFree(inaccessible,0,MEM_RELEASE);assert(changed==1);
+    VirtualFree(inaccessible,0,MEM_RELEASE);assert(changed==2);
     assert(guard(0,[](uintptr_t address,void* out,size_t n){assert(address==ReaderRva && n==16);std::memcpy(out,ReaderHead.data(),n);return true;}));
     assert(!guard(0,[](uintptr_t,void* out,size_t n){std::memset(out,0,n);return true;}));
     assert(ini37::DefaultRange==60 && ini37::MaximumRange<=128);
@@ -537,6 +567,6 @@ int main() {
 
     _set_error_mode(_OUT_TO_STDERR);
     _set_abort_behavior(0,_WRITE_ABORT_MSG|_CALL_REPORTFAULT);
-    groupRange(); materials(); lifecycle(); currentModeLayout(); camera(); targetsLifecycle(); reentryRetention(); progressiveActivation(); ranges(); adjustableShader(); iniParsing(); iniFiles(); lanternYieldRecovery();
+    groupRange(); materials(); nearbyCacheLayout(); lifecycle(); currentModeLayout(); camera(); targetsLifecycle(); reentryRetention(); progressiveActivation(); ranges(); adjustableShader(); iniParsing(); iniFiles(); lanternYieldRecovery();
     std::puts("PASS: guarded ore group capacity, progressive ON activation, bounded retry, re-entry retention, lantern recovery, material ownership, extended queries, radial range and INI reload.");
 }

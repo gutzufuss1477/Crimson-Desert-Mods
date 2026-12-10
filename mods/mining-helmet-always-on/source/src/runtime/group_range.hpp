@@ -15,13 +15,15 @@ template<class Read> bool guard(uintptr_t base,Read read) {
     std::array<uint8_t,16> head{};
     return read(base+cd::mining_addresses.rva(static_cast<uint32_t>(ReaderRva)),head.data(),head.size()) && head==ReaderHead;
 }
-// The 2.06 reader publishes key and static-info ordinal before the flags.
+// The 2.07 reader publishes key and static-info ordinal before the flags.
 inline void extend(void* output) {
     __try {
         auto* record=static_cast<uint8_t*>(output);
         if(!record || *reinterpret_cast<uint32_t*>(record)!=1708) return;
         auto* level=reinterpret_cast<int32_t*>(record+LevelOffset);
-        if(*reinterpret_cast<uint32_t*>(record+4)!=783 || record[DefaultOffset]!=0 || *level!=5) {
+        // The stable item group key is unique. The game assigns different
+        // ordinals to this same row in the base and DLC registries.
+        if(record[DefaultOffset]!=0 || *level!=5) {
             ++refused;
             return;
         }

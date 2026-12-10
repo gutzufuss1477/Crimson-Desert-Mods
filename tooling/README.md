@@ -1,3 +1,15 @@
+## Crimson Desert 2.07.00 · Steam 27279318
+
+Use an x64 MSVC toolchain. The following paths are relative to the repository root.
+
+- **Mount displays** — Run python tooling/prepare_mount_fixture_b27279318.py --exe PATH_TO_GAME_EXE, then tooling/build_allstats_204.cmd and tooling/build_speed_204.cmd.
+- **Steelheart** — Run `build.cmd` in the mount mod's `variants/steelheart-horseshoes/src` directory. It uses the shared MinHook sources from Mining Helmet. From that directory run `python make_test_fixture.py EXTRACTED_GROUPS equip-buffs.bin`, then `out/tests.exe PATH_TO_GAME_EXE equip-buffs.bin` to check the base-game and DLC horseshoe records.
+- **Mining Helmet and Bank** — Run source/src/build.cmd in the respective mod directories.
+- **Healthbar** — Run source/native/build.cmd from the Healthbar mod. For each variant, run tooling/build_data_b27279318.py with --recipe pointing to its JSON in source/profiles/b27279318, --current pointing to clean extracted 2.07.00 groups, --previous-game to the extracted 26949954 groups, --previous to the corresponding Healthbar 6.2 ZIP, --asi to Healthbar Visibility.asi and --output to the new ZIP. The recipe filenames identify the previous Nexus file IDs. Git must be available to merge the HUD markup.
+- **Alden** — Run source/native/prepare_b27279318.py with --variant regular or dlc, --ui pointing to the clean npcstorebuyview2_game.uibinary, --previous-fixtures pointing to the matching build 26776744 native fixtures, --minhook to the vendored MinHook source and --output to a build directory. Run build_runtime.cmd there. Then run tooling/build_data_b27279318.py with --recipe pointing to regular.json or dlc.json in source/profiles/b27279318, --current to clean extracted 2.07.00 groups, --previous to archive 24946 or 24947 respectively, --asi to Alden Category Tabs.asi, --parser to a compatible dmm_parser.pyd and --output to the new ZIP. Install Python lz4 and use the Python version supported by the parser.
+
+The five data/UI ZIPs were reproduced byte-for-byte with the release binaries. Native helper diagnostic banners can identify an earlier iteration when only the packaging changed. Use the release checksum to identify the full ZIP.
+
 ## Healthbar 6.2 for Steam 27031466
 
 From `mods/healthbar-always-on/source`, run `native/build.cmd` with the x64 MSVC toolchain. It runs the target-selection and death tests and builds `native/out/Healthbar Visibility.asi`.

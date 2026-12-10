@@ -1,30 +1,26 @@
 # Crimson Desert mods
 
-Community mods by Blablup / gutzufuss1477. Alden Shop and Mining Helmet were tested in game on **2.06.01**, Steam build **27031466**, with DMM **5.5.0**.
+Community mods by Blablup / gutzufuss1477 for **Crimson Desert 2.07.00**, Steam build **27279318**, with **DMM 5.6.0**.
 
 | Mod | Current release |
 |---|---|
-| [Alden Shop](mods/alden-all-in-one-progression-shop/) | DLC 17.4.15 · No DLC 17.3.12 |
-| [Mount stats and Steelheart](mods/real-infinite-horse-stamina-with-optional-lvl5-speed-for-all-hor/) | All Stats and Speed Only v16 · Steelheart v12 |
-| [Healthbar](mods/healthbar-always-on/) | Classic Single Target, Vanilla Multitarget and Caites Multitarget v6.2 |
-| [Mining Helmet](mods/mining-helmet-always-on/) | 1.6.1 |
-| [Bank Refresh](mods/faster-bank-refresh-gold-and-bonds/) | 1.4.2 |
+| [Alden Shop](mods/alden-all-in-one-progression-shop/) | DLC 17.4.17 · No DLC 17.3.14 |
+| [Mount stats and Steelheart](mods/real-infinite-horse-stamina-with-optional-lvl5-speed-for-all-hor/) | All Stats and Speed Only v17 · Steelheart v16 |
+| [Healthbar Always On](mods/healthbar-always-on/) | Classic Single Target, Vanilla Multitarget and Caites Multitarget v6.5 |
+| [Mining Helmet Always On](mods/mining-helmet-always-on/) | 1.6.3 |
+| [Bank Refresh](mods/faster-bank-refresh-gold-and-bonds/) | 1.4.3 |
 
-[Alden and Mining release notes](releases/mods-b27031466.md) · [GitHub release](https://github.com/gutzufuss1477/Crimson-Desert-Mods/releases/tag/mods-b27031466)
-
-[Healthbar 6.2 release notes and downloads](releases/healthbar-v6.2.md)
-
-[Build 26949954 release notes and Nexus downloads](releases/mods-b26949954.md) · [GitHub release](https://github.com/gutzufuss1477/Crimson-Desert-Mods/releases/tag/mods-b26949954) · [Checksums](releases/mods-b26949954-SHA256SUMS.txt).
+[Release notes, individual Nexus downloads and test results](releases/mods-b27279318.md) · [GitHub release](https://github.com/gutzufuss1477/Crimson-Desert-Mods/releases/tag/mods-b27279318) · [Checksums](releases/mods-b27279318-SHA256SUMS.txt).
 
 ## Installation
 
-Close the game, unmount and replace previous copies in DMM. Import complete ZIPs; enable native helpers under **ASI Mods**, mount and restart. Bundled INIs are imported too; back up custom settings. Keep the working loader and DmmRuntime.asi. Avoid duplicate manual and manager copies. Bank, Mining and both Mount ASIs also support manual installation with an x64 ASI loader.
+Close the game, unmount and import each complete ZIP in DMM. For Alden choose one catalog and enable Alden Category Tabs. For Healthbar choose one style and enable Healthbar Visibility. Use either All Stats or Speed Only. Steelheart is an independent ASI that works with either display variant. Disable the old Steelheart data mod before enabling v16. Save custom INI settings when upgrading Bank or Mining Helmet. Mount and restart the game.
 
-Use All Stats OR Speed Only. For Healthbar, choose one style and enable the included Healthbar Visibility helper for all three variants. Alden: choose DLC OR No DLC and import one complete ZIP and enable the shop and its included category helper. DLC requires Charting the Unknown. Alden also requires the [Microsoft Visual C++ v14 x64 runtime](https://aka.ms/vc14/vc_redist.x64.exe). Old Better Inventory 3.3 compiled UI is not supported on this build.
+Alden requires the [Microsoft Visual C++ v14 x64 runtime](https://aka.ms/vc14/vc_redist.x64.exe). Alden and Healthbar use the file loader supplied with DMM 5.6.0. The standalone native plugins can also use an x64 ASI loader in the game’s bin64 folder.
 
-## Future updates
+## Future game updates
 
-Bank and Mount resolve validated code structures and can tolerate some address shifts. Healthbar 6.2, Alden and Mining Helmet check the exact game build. Steelheart's field-level patch preserves unrelated item edits but still needs compatible game data. No mod has guaranteed future compatibility.
+Bank and the two mount display variants check the native code they use and can tolerate some address shifts. Alden, Healthbar Visibility, Steelheart and Mining Helmet check the exact game executable and require reassessment after an executable update.
 
 Full Alden and Healthbar data/UI packages are distributed on Nexus; GitHub contains owned source, recipes, hashes and eligible native-only assets. The obsolete Bank Save Patcher and experimental Better Mount Movement are excluded.
 

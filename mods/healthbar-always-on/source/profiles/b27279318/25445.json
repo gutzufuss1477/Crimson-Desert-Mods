@@ -1,0 +1,83 @@
+{
+  "kind": "healthbar",
+  "previousSha256": "e6c9d3f58efe9339c2198cb527907fa805f51935356959f30b099bfde832aadf",
+  "readme": "Healthbar Caites Multitarget v6.5 | Crimson Desert 2.07.00 | Steam 27279318\n\nThin red bars for multiple living enemies. Import one complete ZIP in DMM 5.6.0 and enable the HUD and Healthbar Visibility.\nClose the game and unmount. Remove the previous edition. Import exactly one complete variant ZIP. Enable the Healthbar variant under Mods and Healthbar Visibility under ASI Mods. Mount and restart the game.\nBlablup / gutzufuss1477.\n",
+  "members": {
+    "Healthbar Visibility.asi": "45b3638158ecf6be212dbaa2b7c618f7b586598bfbcb721cb66f82d5de9f1167",
+    "Healthbar.json": "bc0633723ddb2bb3e8ad027b69a7cfb78df9bb20ee64f2742bdaab6ad76a9004",
+    "LICENSE.txt": "aaf1b006638e708a293e8e37297e977126aada006cd718b2937e8fc86d97be34",
+    "README.txt": "ce1c8fc277f5137963daf853319d483609721d140b4f96958c5289154a4f4436",
+    "files/0012/ui/bin__/subtitletagview_component_game.uibinary": "cafd5eb9310293d6c6da016dd8a32ebde43e78af76e59df518ac3273d505e8ef",
+    "files/0012/ui/bin__/subtitletagview_game.uibinary": "66893f10bf95c50ca5bf44431b96a13e6050455df99d528af01b47f2ea03bb48",
+    "files/0012/ui/xml/gamemain/play/subtitletagview.html": "a71704fbab867fa1ce9b2c2860a7b766217c556ba2db345fa56edc017e206525"
+  },
+  "date": [
+    2026,
+    11,
+    27,
+    0,
+    0,
+    0
+  ],
+  "manifest": {
+    "format": 3,
+    "format_minor": 1,
+    "modinfo": {
+      "title": "Healthbar - Caites Multitarget",
+      "version": "6.5",
+      "author": "Blablup",
+      "description": "Adds the native health display effect to the existing player passive. Steam build 27279318."
+    },
+    "targets": [
+      {
+        "file": "skill.pabgb",
+        "intents": [
+          {
+            "op": "list_union",
+            "key": 1201,
+            "entry": "Passive_Player_BasicSkill",
+            "field": "buff_level_list[0]",
+            "new": [
+              {
+                "absent_flag": 0,
+                "base": {
+                  "asset_path": "생명 UI가 보여지는 버프",
+                  "by132": 3,
+                  "by58": 0,
+                  "by68": 0,
+                  "by69": 0,
+                  "carray_u16": [],
+                  "carray_u32": [],
+                  "category": 0,
+                  "flags_a": 0,
+                  "flags_b": 2,
+                  "id": 0,
+                  "lookup_88": 3938836851,
+                  "lookup_90": 3938836851,
+                  "lookup_a_60": null,
+                  "lookup_b_62": 0,
+                  "lookup_c_64": 0,
+                  "lookup_d_66": 0,
+                  "name_id": 1581665643,
+                  "qword_a": 0,
+                  "qword_b": 0,
+                  "qword_c": 0,
+                  "tag": 17,
+                  "u32_at128": 0,
+                  "u32_at136": 0,
+                  "u32_at72": 0,
+                  "u32_at76": 0,
+                  "u32_at80": 0,
+                  "u32_at84": 0
+                },
+                "variant": {
+                  "type": "VoidPassiveBuffData"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

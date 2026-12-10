@@ -4,24 +4,24 @@
   "nexusGame": "crimsondesert",
   "nexusModId": 3586,
   "nexusUrl": "https://www.nexusmods.com/crimsondesert/mods/3586",
-  "pageVersion": "1.6.1",
+  "pageVersion": "1.6.3",
   "sourceStatus": "published-release",
-  "sourceNote": "Mining Helmet 1.6.1 updates ore detection and highlighting for the new executable. The ZIP includes the default INI and supports existing range and glow settings.",
+  "sourceNote": "Version 1.6.3 restores visible ore highlighting on 2.07.00. The updated ASI reads the current nearby-object list and glow material and supports base-game and DLC ore group records.",
   "currentFiles": [
     {
-      "fileId": 24948,
-      "name": "Mining Helmet Always On 1.6.1",
-      "version": "1.6.1",
+      "fileId": 26500,
+      "name": "Mining Helmet Always On 1.6.3",
+      "version": "1.6.3",
       "category": "MAIN",
-      "steamBuild": "27031466",
-      "runtimeBehaviorAuthorConfirmed": true,
-      "validation": "Tested in game. The published ZIP is byte-identical to the test package.",
-      "sha256": "3facbe6184986e83879f7e85f18d5e418a333cc560651fbe4f865fa8b2612b7d",
-      "bytes": 143041,
-      "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/3586?tab=files&file_id=24948",
+      "steamBuild": "27279318",
+      "validation": "Visible ore glow confirmed in game.",
+      "sha256": "c92f65ad9e2f00f554584353f88d7d51062fda159f1dc6f827955339a659b5dc",
+      "bytes": 143476,
+      "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/3586?tab=files&file_id=26500",
       "nexusMd5SearchVerified": true,
       "nexusScanSha256Verified": true,
-      "nexusSecurityScanStatus": "cleared"
+      "nexusSecurityScanStatus": "cleared",
+      "nexusScanCheckedOn": "2026-12-10"
     }
   ],
   "archivedFiles": [
@@ -102,7 +102,22 @@
       "nexusMd5SearchVerified": true,
       "nexusScanSha256Verified": true,
       "nexusSecurityScanStatus": "cleared"
+    },
+    {
+      "fileId": 24948,
+      "name": "Mining Helmet Always On 1.6.1",
+      "version": "1.6.1",
+      "category": "MAIN",
+      "steamBuild": "27031466",
+      "runtimeBehaviorAuthorConfirmed": true,
+      "validation": "Tested in game. The published ZIP is byte-identical to the test package.",
+      "sha256": "3facbe6184986e83879f7e85f18d5e418a333cc560651fbe4f865fa8b2612b7d",
+      "bytes": 143041,
+      "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/3586?tab=files&file_id=24948",
+      "nexusMd5SearchVerified": true,
+      "nexusScanSha256Verified": true,
+      "nexusSecurityScanStatus": "cleared"
     }
   ],
-  "dmmTestedVersion": "5.5.0"
+  "dmmTestedVersion": "5.6.0"
 }

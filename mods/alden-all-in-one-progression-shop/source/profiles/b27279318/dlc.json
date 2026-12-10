@@ -1,0 +1,106 @@
+{
+  "kind": "alden",
+  "previousSha256": "052e66f47512e30b79cfce3ef91ce4ff958b50621628faa76046a73a261262e3",
+  "readme": "Alden Shop DLC 17.4.17 | Crimson Desert 2.07.00 | Steam 27279318\n\n839 offers including 234 expansion offers. Requires Charting the Unknown. Import one ZIP in DMM 5.6.0 and enable both the shop and Alden Category Tabs.\nClose the game and unmount. Remove the previous edition. Import exactly one complete variant ZIP. Enable Alden Shop under Mods and Alden Category Tabs under ASI Mods. Mount and restart the game.\nBlablup / gutzufuss1477.\n",
+  "members": {
+    "Alden Category Tabs.asi": "30732deef6335f577515a30db1ea6f70cf0e4be06d8760887a8e59ecaf46eebb",
+    "Alden Shop.json": "8e6cbca3b9211d90505e4b7e480417f006eec3c598609e4fea3e46f7b0933781",
+    "LICENSE.txt": "2641b05d2ebafbc852ca9b4e90aa29b9976ccbb28648bd4dc79850ec1e4ce364",
+    "MinHook-LICENSE.txt": "4f21f857550d7be854da6ea5f2da4e6775ca4e3fbb535e4f3d961c47d0bf3335",
+    "README.txt": "ffc5c4cefc419274e0b04f53f3c24c0c6fb97e2e81e5efc7bc290011a9a981d1",
+    "files/0008/gamedata/binarystaticinfo__/bin/localstringinfo.staticinfobody": "e207747d4571ef2c4b00b58839041783dac8e367ab68710535664bcad9dea6dc",
+    "files/0008/gamedata/binarystaticinfo__/bin/localstringinfo.staticinfoheader": "d9a6d3d92affe4452c53e1735c86e3ee033c6ac9fdc59ec1ac82222a5dd92f3a",
+    "files/0012/ui/xml/gamemain/play/aldencategorytabs.css": "ae7711685e72f02c5d66e9319902e42de044e53aad6db881cee3e8d44967753a",
+    "files/0019/gamedata/stringtable/binary__/kor/localstringinfo.paloc": "a127da14ab6ce8433b6597284e468475a3df5e81f8a08fe5b00cbbed59affff8",
+    "files/0020/gamedata/stringtable/binary__/eng/localstringinfo.paloc": "83236f73b274027aa0f00df1e172f7c43325dc9871ea614a8f8c48658a9f6b8a",
+    "files/0021/gamedata/stringtable/binary__/jpn/localstringinfo.paloc": "1f4d7000ae7eaf2c4ccf850275033b868d167043f1c9a3609eeb92e7507dc270",
+    "files/0022/gamedata/stringtable/binary__/rus/localstringinfo.paloc": "51946ed0cc554b8ab4efd8342a407853a97d9b222e95d441a9637d49c51f80de",
+    "files/0023/gamedata/stringtable/binary__/tur/localstringinfo.paloc": "87ad5adb90b185f82c55ffdd1532402b1a0ae81dcc6279d33e62370ffb413f89",
+    "files/0024/gamedata/stringtable/binary__/spa-es/localstringinfo.paloc": "5f8023526f6a8c24278f7b0fb320a8c67dfb4542149a22d85f891eac5ec669cd",
+    "files/0025/gamedata/stringtable/binary__/spa-mx/localstringinfo.paloc": "86563cdef9db87b3aa57eba0f766fae51a3e522077bc77ff86f3dbfe0d08a7e9",
+    "files/0026/gamedata/stringtable/binary__/fre/localstringinfo.paloc": "61fbc5dd5663a0dde067cef76144295ee61c5ed5200a43824054300aa1434798",
+    "files/0027/gamedata/stringtable/binary__/ger/localstringinfo.paloc": "5266ba9ce4cfc034b73c84863e302ba3d7b339a67e3d46276e581633e2be9e0d",
+    "files/0028/gamedata/stringtable/binary__/ita/localstringinfo.paloc": "61280bca5ddb7bcdeb7b27da3ce2d69f0d92dacde4410a927b2254cf680bfd03",
+    "files/0029/gamedata/stringtable/binary__/pol/localstringinfo.paloc": "323a1c85dbfb3c7a440fd4be7a35fe29902a43d65e8bc1447198fa68cf46d9d8",
+    "files/0030/gamedata/stringtable/binary__/por-br/localstringinfo.paloc": "76b31438f4944e659b30da0544fe66a7d4213bff95a1586f365f0eaf325d1352",
+    "files/0031/gamedata/stringtable/binary__/zho-tw/localstringinfo.paloc": "1b1874b7ac158300825edd3f76873b6a1f5d006a102448df237298718325f6e2",
+    "files/0032/gamedata/stringtable/binary__/zho-cn/localstringinfo.paloc": "1c9227b314e82a2d62cb7f95119dc6ee61a5a0a81f66e2140f975aa06f895e13",
+    "files/0033/gamedata/stringtable/binary__/ara/localstringinfo.paloc": "35216bb21a34386dbdbf35ca0be5744a93c7efff73c9af82facea85fd8660b92"
+  },
+  "date": [
+    2026,
+    11,
+    27,
+    0,
+    0,
+    0
+  ],
+  "manifest": {
+    "format": 3,
+    "format_minor": 1,
+    "modinfo": {
+      "title": "Alden Shop DLC",
+      "version": "17.4.17",
+      "author": "Blablup",
+      "description": "Alden Shop DLC for Crimson Desert 2.07.00, Steam 27279318. 839 offers, category tabs and 1 Copper catalog prices.",
+      "requires_dlc": true
+    },
+    "targets": [
+      {
+        "file": "storeinfo.pabgb",
+        "intents": [
+          {
+            "op": "set",
+            "key": 3101,
+            "field": "_blob_b64"
+          }
+        ]
+      }
+    ]
+  },
+  "stockChanges": [
+    [
+      66625,
+      163,
+      164
+    ],
+    [
+      66764,
+      159,
+      160
+    ],
+    [
+      66921,
+      159,
+      160
+    ],
+    [
+      67064,
+      159,
+      160
+    ],
+    [
+      67207,
+      159,
+      160
+    ],
+    [
+      68058,
+      159,
+      160
+    ]
+  ],
+  "labelKeys": [
+    224817710,
+    3768388541,
+    1298622069,
+    25700073,
+    3400607097,
+    2121892442,
+    3548245485,
+    341376207,
+    2907649384,
+    580995467,
+    4098480238
+  ]
+}

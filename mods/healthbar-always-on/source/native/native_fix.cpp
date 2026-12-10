@@ -9,7 +9,7 @@
 #include <cstring>
 #include <string>
 #include "hash_core.hpp"
-#include "../../../../tooling/native/healthbar_26949954.hpp"
+#include "../../../../tooling/native/healthbar_27279318.hpp"
 
 namespace healthbar {
 uintptr_t UpdateRva=0xedfc10, SlotRva=0x59ea750, HeadUpVtableRva=0x59ec0e8;
@@ -174,7 +174,7 @@ DWORD WINAPI initialize(void*) {
     const std::wstring logPath=std::wstring(modulePath)+L".log";
     logfile=CreateFileW(logPath.c_str(),GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,
         CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);
-    log("Healthbar Visibility 6.2 / Steam 27031466");
+    log("Healthbar Visibility 6.3 / Steam 27279318");
     const wchar_t* leaf=wcsrchr(exe,L'\\');
     if(!leaf || _wcsicmp(leaf+1,L"CrimsonDesert.exe")) {
         log("REFUSED: wrong executable name"); return 2;

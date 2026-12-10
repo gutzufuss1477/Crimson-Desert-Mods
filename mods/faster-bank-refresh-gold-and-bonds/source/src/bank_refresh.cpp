@@ -1,4 +1,4 @@
-// Bank Refresh 1.4.2-test - Copyright (c) 2026 Blablup, MIT.
+// Bank Refresh 1.4.3-test - Copyright (c) 2026 Blablup, MIT.
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <windows.h>
@@ -6,7 +6,7 @@
 #include <atomic>
 #include <cstdio>
 #include <cstring>
-#include "../../../../tooling/native/bank_26949954.hpp"
+#include "../../../../tooling/native/bank_27279318.hpp"
 #include "bank_core.hpp"
 #include "hash_core.hpp"
 #include "vendor/minhook/include/MinHook.h"

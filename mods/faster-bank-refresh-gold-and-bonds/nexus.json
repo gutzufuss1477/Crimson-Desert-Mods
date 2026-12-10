@@ -4,24 +4,24 @@
   "nexusGame": "crimsondesert",
   "nexusModId": 3669,
   "nexusUrl": "https://www.nexusmods.com/crimsondesert/mods/3669",
-  "pageVersion": "1.4.2",
+  "pageVersion": "1.4.3",
   "sourceStatus": "published-release",
-  "sourceNote": "1.4.2 updates the gold and active bond timer lookup. The two intervals can be configured separately in the included INI. Author-confirmed in game.",
+  "sourceNote": "Version 1.4.3 updates both timers for 2.07.00. The bank UI refreshes on its normal update cycle. Gold can briefly display dashes and a new bond can initially show seven days.",
   "currentFiles": [
     {
-      "fileId": 23847,
-      "name": "Bank Refresh Gold and Bonds 1.4.2",
-      "version": "1.4.2",
+      "fileId": 26501,
+      "name": "Bank Refresh Gold and Bonds 1.4.3",
+      "version": "1.4.3",
       "category": "MAIN",
-      "steamBuild": "26949954",
-      "runtimeBehaviorAuthorConfirmed": true,
-      "validation": "Author-tested in game. Distributed functional payloads match the test package byte-for-byte. Readme updated for release.",
-      "sha256": "36a11a6574e7c4bffb3e7102c87ff046c93ef70a6dd7321df32fcc6feacd5c8c",
-      "bytes": 114654,
-      "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/3669?tab=files&file_id=23847",
+      "steamBuild": "27279318",
+      "validation": "Gold refresh and the shortened bond timer observed in game.",
+      "sha256": "973cca0ec70fad07e0e6a347a40ef170d490c367939aa767bb7abba9ea03c794",
+      "bytes": 114586,
+      "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/3669?tab=files&file_id=26501",
       "nexusMd5SearchVerified": true,
       "nexusScanSha256Verified": true,
-      "nexusSecurityScanStatus": "cleared"
+      "nexusSecurityScanStatus": "cleared",
+      "nexusScanCheckedOn": "2026-12-10"
     }
   ],
   "archivedFiles": [
@@ -113,7 +113,22 @@
       "publishedDownloadSha256Verified": true,
       "nexusSecurityScanStatus": "cleared",
       "compatibilityCheckedOnBuild": "26776744"
+    },
+    {
+      "fileId": 23847,
+      "name": "Bank Refresh Gold and Bonds 1.4.2",
+      "version": "1.4.2",
+      "category": "MAIN",
+      "steamBuild": "26949954",
+      "runtimeBehaviorAuthorConfirmed": true,
+      "validation": "Author-tested in game. Distributed functional payloads match the test package byte-for-byte. Readme updated for release.",
+      "sha256": "36a11a6574e7c4bffb3e7102c87ff046c93ef70a6dd7321df32fcc6feacd5c8c",
+      "bytes": 114654,
+      "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/3669?tab=files&file_id=23847",
+      "nexusMd5SearchVerified": true,
+      "nexusScanSha256Verified": true,
+      "nexusSecurityScanStatus": "cleared"
     }
   ],
-  "dmmTestedVersion": "5.3.2"
+  "dmmTestedVersion": "5.6.0"
 }

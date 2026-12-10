@@ -1,3 +1,7 @@
+## 10 December 2026 · Steam 27279318
+
+All Stats v17 and Speed Only v17 update the mount gauges. Steelheart v16 now uses an ASI to set the equipped stamina buff from 4 to 20. Disable the previous Steelheart data mod when updating.
+
 ## 27 November 2026 · Steam 26949954
 
 All Stats and Speed Only v16 update the level-5 stat display. Steelheart v12 changes the equipped stamina-regeneration buff from 4 to 20.

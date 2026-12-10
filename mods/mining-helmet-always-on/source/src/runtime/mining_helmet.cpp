@@ -1,4 +1,4 @@
-#include "../../../../../tooling/native/mining_27031466.hpp"
+#include "../../../../../tooling/native/mining_27279318.hpp"
 namespace cd { inline Addresses mining_addresses; }
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
@@ -20,9 +20,9 @@ namespace cd { inline Addresses mining_addresses; }
 
 // Standalone build. No FullMode/ore_only/direct_bridge implementation linked.
 namespace auto34 {
-constexpr char Version[]="1.6.1-test";
+constexpr char Version[]="1.6.3-test";
 constexpr uint32_t On=1417341355,Off=652747463,MineKey=1001881;
-constexpr uint16_t MineIndex=2502;
+uintptr_t effectRegistrySlot{};
 constexpr size_t MaxTargets=2048;
 // Keep our existing mining effects through brief departures from the scan cache.
 // The shader continues to fade them at the user-configured visual cutoff.
@@ -220,11 +220,18 @@ bool mineRecordAlive(const Identity& who) {
     }
     return false;
 }
+bool isMiningEffect(uint16_t ordinal) {
+    if(ordinal==0xffff) return false;
+    const auto registry=value<uintptr_t>(effectRegistrySlot);
+    if(!registry || ordinal>=value<uint32_t>(registry+0x20)) return false;
+    const auto entries=value<uintptr_t>(registry+0x18);
+    return entries && value<uint32_t>(entries+static_cast<uintptr_t>(ordinal)*48)==MineKey;
+}
 uint32_t* __fastcall effectHook(void* self,uint32_t* result,const void* handler,const void* event) {
     const auto h=reinterpret_cast<uintptr_t>(handler),e=reinterpret_cast<uintptr_t>(event);
     const auto returned=effectOriginal(self,result,handler,event);
     Identity who{};
-    if(ready.load() && value<uintptr_t>(h)==base+cd::mining_addresses.rva(0x5d2a360) && value<uint16_t>(h+0x6c,0xffff)==MineIndex &&
+    if(ready.load() && value<uintptr_t>(h)==base+cd::mining_addresses.rva(0x5d2a360) && isMiningEffect(value<uint16_t>(h+0x6c,0xffff)) &&
        identify(reinterpret_cast<uintptr_t>(self),who)) {
         ++miningCalls;
         AcquireSRWLockExclusive(&targetLock);
@@ -317,8 +324,8 @@ void scan(uintptr_t root,uintptr_t mgr,uintptr_t player,uint32_t source,uint64_t
     if(!nearby) return;
     const float requested=scanRange.load(),limit=requested<45?45:requested;
     { QueryScope scope({nearby,requested}); nearbyCache(nearby,player); }
-    const auto entries=value<uintptr_t>(nearby+0x2e8); const auto n=value<uint32_t>(nearby+0x2f0);
-    if(!value<uint8_t>(nearby+0x2f8) || !entries || n>65536) return;
+    const auto entries=value<uintptr_t>(nearby+0x2f8); const auto n=value<uint32_t>(nearby+0x300);
+    if(!value<uint8_t>(nearby+0x308) || !entries || n>65536) return;
     ++scans; float farthest{};
     for(uint32_t i=0;i<n;++i) {
         const auto entry=entries+static_cast<uintptr_t>(i)*0x28;
@@ -459,6 +466,8 @@ bool exchange(Slot& slot,bool install) {
     return restored && changed;
 }
 bool install() {
+    // Effect handler's native lookup uses this registry on Steam 27279318.
+    effectRegistrySlot=base+0x70abc10;
     for(const auto& s:slots) if(value<uintptr_t>(base+cd::mining_addresses.rva(static_cast<uint32_t>(s.rva)))!=base+cd::mining_addresses.rva(static_cast<uint32_t>(s.expected))) { log("slot_conflict"); return false; }
     lookupActor=reinterpret_cast<LookupFn>(base+cd::mining_addresses.rva(0x9964a0)); lookupPlayer=reinterpret_cast<PlayerFn>(base+cd::mining_addresses.rva(0x99cb40));
     modeOwner=reinterpret_cast<PlayerFn>(base+cd::mining_addresses.rva(0x19282d0)); releaseRef=reinterpret_cast<ReleaseFn>(base+cd::mining_addresses.rva(0x1613870));

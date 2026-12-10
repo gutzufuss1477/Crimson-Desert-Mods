@@ -1,0 +1,37 @@
+#pragma once
+#include <span>
+#include <cstdint>
+namespace alden::runtime {
+inline constexpr char Version[]="Alden Category Tabs 17.3.13 / Steam 27279318";
+inline constexpr uintptr_t Deserialize=0x4418950;
+inline constexpr uintptr_t MemoryReaderVtable=0x5d12418;
+inline constexpr uintptr_t MemoryRead=0x16f9890;
+inline constexpr char CssHash[]="ae7711685e72f02c5d66e9319902e42de044e53aad6db881cee3e8d44967753a";
+struct Guard {uint32_t rva; unsigned char bytes[16];};
+inline constexpr Guard Guards[]={{Deserialize,{0x48,0x89,0x5c,0x24,0x10,0x48,0x89,0x6c,0x24,0x18,0x48,0x89,0x74,0x24,0x20,0x57}},{MemoryRead,{0x4c,0x8b,0xc9,0x8b,0x49,0x2c,0x42,0x8d,0x4,0x1,0x41,0x39,0x41,0x28,0x73,0x3}}};
+inline constexpr unsigned char BuySourceTail[]={@@BuySourceTail@@};
+struct Edit {size_t offset; std::span<const unsigned char> before,after;};
+inline constexpr size_t AddedSize=18445;
+inline constexpr char VanillaInputHash[]="e07e15dce292647c8cdfcc824b3c9688f27fcd1ef27dbb6be79f0e42033ff8c9";
+inline constexpr char VanillaOutputHash[]="639e047cc5e66620f209665694f97297b6b30c37b61a7e03610c5e8f1d4499c1";
+inline constexpr unsigned char vanilla_from_0[]={@@vanilla_from_0@@};
+inline constexpr unsigned char vanilla_to_0[]={@@vanilla_to_0@@};
+inline constexpr unsigned char vanilla_to_1[]={@@vanilla_to_1@@};
+inline constexpr unsigned char vanilla_from_2[]={@@vanilla_from_2@@};
+inline constexpr unsigned char vanilla_to_2[]={@@vanilla_to_2@@};
+inline constexpr unsigned char vanilla_to_3[]={@@vanilla_to_3@@};
+inline constexpr unsigned char vanilla_from_4[]={@@vanilla_from_4@@};
+inline constexpr unsigned char vanilla_to_4[]={@@vanilla_to_4@@};
+inline constexpr Edit Edits[]={{1186,vanilla_from_0,vanilla_to_0},{70680,{},vanilla_to_1},{132064,vanilla_from_2,vanilla_to_2},{132068,{},vanilla_to_3},{136077,vanilla_from_4,vanilla_to_4}};
+inline constexpr char BetterInputHash[]="7a67c54de506950fd907a123f66cdf46be36fc11589625a91eda4bc3d491cf3e";
+inline constexpr char BetterOutputHash[]="406344e40fe44c50e84976259a1a481a7d49cefb07118686832fdc327e6cf4be";
+inline constexpr unsigned char better_from_0[]={@@better_from_0@@};
+inline constexpr unsigned char better_to_0[]={@@better_to_0@@};
+inline constexpr unsigned char better_to_1[]={@@better_to_1@@};
+inline constexpr unsigned char better_from_2[]={@@better_from_2@@};
+inline constexpr unsigned char better_to_2[]={@@better_to_2@@};
+inline constexpr unsigned char better_to_3[]={@@better_to_3@@};
+inline constexpr unsigned char better_from_4[]={@@better_from_4@@};
+inline constexpr unsigned char better_to_4[]={@@better_to_4@@};
+inline constexpr Edit BetterEdits[]={{1186,better_from_0,better_to_0},{70680,{},better_to_1},{132064,better_from_2,better_to_2},{132068,{},better_to_3},{136077,better_from_4,better_to_4}};
+}

@@ -1,3 +1,7 @@
+## 10 December 2026 · Steam 27279318
+
+Alden DLC 17.4.17 and No DLC 17.3.14 deliver the merchant stock as a DMM V3 edit. The DLC edition was tested in game. The base-game edition passed the catalog and UI tests.
+
 ## 1 December 2026 · Steam 27031466
 
 DLC 17.4.15 and No DLC 17.3.12 update category selection and 1 Copper catalog prices for the hotfix. Both editions preserve the three Traditional Chinese localization fixes from the game update. Tested in game on Crimson Desert 2.06.01 (Steam build 27031466) with DMM 5.5.0.
