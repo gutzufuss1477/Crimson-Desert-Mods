@@ -1,3 +1,7 @@
+## Build 27311695
+
+DLC 17.4.18 and No DLC 17.3.15 use native/prepare_b27311695.py and tooling/build_data_b27279318.py. [Build instructions](../../../tooling/README.md).
+
 ## Build 27279318
 
 DLC 17.4.17 and No DLC 17.3.14 use native/prepare_b27279318.py and tooling/build_data_b27279318.py. [Build instructions](../../../tooling/README.md).

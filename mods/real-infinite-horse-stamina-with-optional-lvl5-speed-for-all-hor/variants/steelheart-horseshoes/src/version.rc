@@ -1,7 +1,7 @@
 #include <winver.h>
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 16,0,0,0
- PRODUCTVERSION 16,0,0,0
+ FILEVERSION 17,0,0,0
+ PRODUCTVERSION 17,0,0,0
  FILEOS VOS_NT_WINDOWS32
  FILETYPE VFT_DLL
 BEGIN
@@ -12,8 +12,8 @@ BEGIN
    VALUE "CompanyName", "Blablup\0"
    VALUE "FileDescription", "Steelheart Horseshoes - 20 Stamina Regen\0"
    VALUE "ProductName", "Steelheart Horseshoes - 20 Stamina Regen\0"
-   VALUE "FileVersion", "16.0.0.0\0"
-   VALUE "ProductVersion", "16.0.0.0\0"
+   VALUE "FileVersion", "17.0.0.0\0"
+   VALUE "ProductVersion", "17.0.0.0\0"
    VALUE "OriginalFilename", "Steelheart Horseshoes - 20 Stamina Regen.asi\0"
   END
  END

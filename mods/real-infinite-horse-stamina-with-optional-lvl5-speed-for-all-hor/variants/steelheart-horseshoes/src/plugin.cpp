@@ -1,7 +1,12 @@
 #include "steelheart.hpp"
-#include "material/hash_core.hpp"
 #include "vendor/minhook/include/MinHook.h"
 #include <cwchar>
+
+// Alden also verifies the item lookup. Publish the validated entry only while
+// Steelheart owns that hook so the two plugins can initialize in either order.
+extern "C" {
+__declspec(dllexport) PVOID volatile SteelheartItemLookup = nullptr;
+}
 
 namespace {
 using namespace steelheart;
@@ -65,12 +70,17 @@ DWORD WINAPI start(void*) {
     if (!slash || _wcsicmp(slash+1,L"CrimsonDesert.exe")!=0) return 1;
     wcsncpy_s(log_file,exe,static_cast<std::size_t>(slash+1-exe));
     if (wcscat_s(log_file,L"SteelheartHorseshoes.log")) return 1;
-    char digest[65]{};
-    if (!mh067::Sha256File(exe,digest) || std::strcmp(digest,GameHash)) {
-        log_line("Skipped: unsupported game executable (requires Steam build 27279318).");
+    cd::Image image;
+    if (!cd::loaded_image(image) || !addresses.resolve(image,sites::plan)) {
+        char reason[192]{};
+        std::snprintf(reason,sizeof(reason),"Skipped: %s (site %u).",addresses.failure,addresses.failed_id);
+        log_line(reason);
         return 1;
     }
     game=reinterpret_cast<Byte*>(GetModuleHandleW(nullptr));
+    const auto ReaderRva=addresses.rva(sites::Reader);
+    const auto GetterRva=addresses.rva(sites::Getter);
+    const auto BuffReaderRva=addresses.rva(sites::BuffReader);
     constexpr Byte buff_head[]{0x40,0x57,0x48,0x83,0xec,0x20,0x48,0x8b,0x01,0x48,0x8b,0xfa};
     if (std::memcmp(game+BuffReaderRva,buff_head,sizeof(buff_head))) {
         log_line("Skipped: game buff reader has changed.");
@@ -86,12 +96,14 @@ DWORD WINAPI start(void*) {
     constexpr Byte getter_head[]{0x48,0x89,0x5c,0x24,0x08,0x48,0x89,0x6c,0x24,0x18,0x48,0x89,0x74,0x24,0x20,0x57};
     const bool reader=create(game+ReaderRva,reader_head,sizeof(reader_head),read_item,original_reader);
     const bool getter=create(game+GetterRva,getter_head,sizeof(getter_head),get_item,original_getter);
+    if (getter) InterlockedExchangePointer(&SteelheartItemLookup,game+GetterRva);
     if ((!reader && !getter) || MH_EnableHook(MH_ALL_HOOKS)!=MH_OK) {
+        InterlockedExchangePointer(&SteelheartItemLookup,nullptr);
         log_line("Skipped: could not enable item callbacks.");
         MH_Uninitialize();
         return 1;
     }
-    log_line(reader && getter ? "Ready: Steelheart v16, build 27279318, item load and lookup." :
+    log_line(reader && getter ? "Ready: Steelheart v17, adaptive profile, item load and lookup." :
              reader ? "Ready: Steelheart v16, item load only." : "Ready: Steelheart v16, item lookup only.");
     return 0;
 }

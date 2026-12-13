@@ -1,5 +1,5 @@
 #pragma once
-#include <windows.h>
+#include "../../../../../tooling/native/steelheart_27311695.hpp"
 #include <cstdint>
 #include <cstddef>
 #include <cstring>
@@ -9,11 +9,8 @@ using Byte = unsigned char;
 constexpr unsigned ItemKey = 1000594;
 constexpr unsigned BuffKey = 1000046;
 constexpr std::uint16_t Missing = 0xffff;
-constexpr std::size_t ReaderRva = 0x181e4a0;
-constexpr std::size_t GetterRva = 0x3f0f50;
-constexpr std::size_t BuffReaderRva = 0x17dc650;
-constexpr std::size_t BuffRegistrySlot = 0x70afd78;
-constexpr char GameHash[] = "9a3c2ea9edebd115a3bbeb5691d335d47c82fb864f604b0ed93129cf2b3acfe3";
+namespace sites = cd::steelheart_sites;
+inline cd::Addresses addresses;
 
 template<class T> struct Array { T* data; unsigned count, capacity; };
 struct EquipBuff { std::uint16_t ordinal, padding; LONG level; };
@@ -37,11 +34,11 @@ inline bool read_key(KeyInput* in,void* out,std::size_t bytes) {
 }
 using BuffReader = bool (*)(KeyInput*,std::uint16_t*);
 inline std::uint16_t buff_ordinal(Byte* game) {
-    if (!*reinterpret_cast<void**>(game+BuffRegistrySlot)) return Missing;
+    if (!*reinterpret_cast<void**>(game+addresses.rva(sites::BuffRegistry))) return Missing;
     static constexpr InputMethods methods{{},read_key};
     KeyInput input{&methods,BuffKey,false};
     std::uint16_t id=Missing;
-    const auto read=reinterpret_cast<BuffReader>(game+BuffReaderRva);
+    const auto read=reinterpret_cast<BuffReader>(game+addresses.rva(sites::BuffReader));
     return read(&input,&id) && input.consumed ? id : Missing;
 }
 

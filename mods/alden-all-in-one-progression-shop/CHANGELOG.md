@@ -1,3 +1,7 @@
+## 13 December 2026 · Steam 27311695
+
+DLC 17.4.18 and No DLC 17.3.15 update the category and price helper. Choose the 839-offer DLC catalog or the 605-offer base catalog. Both versions work with Steelheart v17 in either load order.
+
 ## 10 December 2026 · Steam 27279318
 
 Alden DLC 17.4.17 and No DLC 17.3.14 deliver the merchant stock as a DMM V3 edit. The DLC edition was tested in game. The base-game edition passed the catalog and UI tests.

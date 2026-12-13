@@ -1,6 +1,6 @@
-## Mount Level 5 Display v17 / Steelheart Horseshoes v16
+## Mount Level 5 Display v17 / Steelheart Horseshoes v17
 
-Crimson Desert 2.07.00, Steam build 27279318. All Stats showed all four gauges at level 5 in game. The in-game Steelheart log confirmed the stamina buff change. Speed Only passed its native checks.
+Crimson Desert, Steam build 27311695. Only Steelheart has changed. If you already use All Stats v17 or Speed Only v17, keep your current display plugin.
 
 [Support my mods on Ko-fi](https://ko-fi.com/gutzufuss) — optional support helps me keep making updates.
 
@@ -9,7 +9,7 @@ Crimson Desert 2.07.00, Steam build 27279318. All Stats showed all four gauges a
 
 - **All Stats v17** sets the displayed speed, acceleration, turning and jump gauges to level 5.
 - **Speed Only v17** sets the displayed speed gauge to level 5.
-- **Steelheart Horseshoes v16** changes the equipped stamina-regeneration buff from level 4 to 20. It can be used alone or alongside either display variant.
+- **Steelheart Horseshoes v17** changes the equipped stamina-regeneration buff from level 4 to 20. It can be used alone or alongside either display variant.
 
 The ASIs update the stat display and its cache. A change in actual riding speed has not been established.
 
@@ -19,7 +19,7 @@ Close the game and unmount. Choose one stat display ZIP, import it under ASI Mod
 
 ## Compatibility
 
-The mount display ASIs check the native functions they use. An update that moves compatible code may still work. A change to the gauges or their layout may require another release. Steelheart checks the exact game build and updates the equipped buff in memory. It targets one field, so edits to other items can coexist. Two mods editing the same equipped buff can conflict.
+The mount display ASIs check the native functions they use. An update that moves compatible code may still work. A change to the gauges or their layout may require another release. Steelheart now checks the functions that load the equipment buff. Minor address changes can remain compatible. It works with the latest Alden Category Tabs in either load order. It targets one field, so edits to other items can coexist. Two mods editing the same equipped buff can conflict.
 Display diagnostics are in %LOCALAPPDATA%\CrimsonDesertMods under Mount_AllStats.status.txt or Mount_Speed.status.txt.
 
 ## Uninstall
@@ -31,4 +31,4 @@ Close the game, disable/remove the chosen mod in DMM and remount the remaining m
 
 Thanks to the Crimson Desert modding community, ThirteenAG for Ultimate ASI Loader and everyone who tested the mods.
 
-[Build 27279318 downloads and checksums](../../releases/mods-b27279318.md)
+[Build 27311695 downloads and checksums](../../releases/mods-b27311695.md)

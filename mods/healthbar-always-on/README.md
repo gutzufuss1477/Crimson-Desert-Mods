@@ -1,6 +1,6 @@
-## Healthbar Always On 6.5
+## Healthbar Always On 6.6
 
-Crimson Desert 2.07.00, Steam build 27279318. Choose one style. Vanilla Multitarget showed enemy health bars and removed them on death in game. Classic and Caites passed offline checks.
+Crimson Desert, Steam build 27311695. Choose one style. All three include the updated Healthbar Visibility helper and remove health bars when enemies die.
 
 ## Choose one variant
 
@@ -10,9 +10,9 @@ Crimson Desert 2.07.00, Steam build 27279318. Choose one style. Vanilla Multitar
 - **Caites Multitarget** does the same with thin red bars.
 
 
-## What changed in 6.5
+## What changed in 6.6
 
-The HUD and native helper support game 2.07.00. A DMM skill edit adds the health display effect to the existing player passive and preserves the other effects. Use DMM 5.6.0 or later so the game receives the skill and HUD files.
+Healthbar Visibility checks the game functions it uses and can tolerate small patches that only move them. Changes to the HUD, skill or game logic may require a new release. A DMM skill edit adds the health display effect to the existing player passive and preserves the other effects. Use DMM 5.6.0 or later so the game receives the skill and HUD files.
 
 ## Install or update with DMM
 
@@ -21,7 +21,7 @@ The HUD and native helper support game 2.07.00. A DMM skill edit adds the health
 2. Import one complete ZIP. Enable your Healthbar variant under **Mods** and **Healthbar Visibility** under **ASI Mods**. The helper comes in every ZIP, including Classic.
 3. Keep your working ASI loader and DmmRuntime.asi enabled. Mount and restart the game.
 
-To uninstall, remove the variant and Healthbar Visibility, then remount. Other mods that replace the same skill or enemy health-bar HUD can conflict. The helper checks the game build at startup. A future game update may require a new release.
+To uninstall, remove the variant and Healthbar Visibility, then remount. Other mods that replace the same skill or enemy health-bar HUD can conflict.
 
 [Support my mods on Ko-fi](https://ko-fi.com/gutzufuss) — optional support helps me keep making updates.
 
@@ -30,4 +30,4 @@ To uninstall, remove the variant and Healthbar Visibility, then remount. Other m
 Blablup / gutzufuss1477. Thanks to [Caites](https://www.nexusmods.com/profile/Caites) for [Persistent HP Bars](https://www.nexusmods.com/crimsondesert/mods/2409), the original multitarget work/inspiration and compact presentation, and to the community testers.
 [Source, release notes and checksums on GitHub](https://github.com/gutzufuss1477/Crimson-Desert-Mods).
 
-[Build 27279318 downloads and checksums](../../releases/mods-b27279318.md)
+[Build 27311695 downloads and checksums](../../releases/mods-b27311695.md)

@@ -9,11 +9,13 @@
 #include <cstring>
 #include <string>
 #include "hash_core.hpp"
-#include "../../../../tooling/native/healthbar_27279318.hpp"
+#include "../../../../tooling/native/healthbar_27311695.hpp"
 
 namespace healthbar {
-uintptr_t UpdateRva=0xedfc10, SlotRva=0x59ea750, HeadUpVtableRva=0x59ec0e8;
-uintptr_t ContextRva=0xf84aaf, WordRva=0xf84ab8;
+namespace sites = cd::healthbar_sites;
+uintptr_t UpdateRva{}, SlotRva{}, HeadUpVtableRva{}, ActorManagerSlot{};
+constexpr size_t BranchInContext=9;
+uintptr_t ContextRva{}, WordRva{};
 constexpr uint8_t Context[]={0x8b,0x43,0x04,0x39,0x86,0xa4,0x01,0x00,0x00,0x75,0x1f,
     0x48,0x8b,0x5b,0x08,0x48,0x8b,0x8b,0xe0,0x00,0x00,0x00,0x48,0x85,0xc9,0x74,0x21};
 constexpr uint8_t UpdateHead[]={0x48,0x89,0x5c,0x24,0x08,0x55,0x56,0x57,0x41,0x54,0x41,0x55,0x41,0x56,0x41,0x57};
@@ -66,7 +68,7 @@ bool game_predicate(uintptr_t p) {
 bool patch_word(uintptr_t word) {
     if(word%8) return false;
     uint64_t expected{},replacement{};
-    std::memcpy(&expected,Context+(WordRva-ContextRva),sizeof(expected));
+    std::memcpy(&expected,Context+BranchInContext,sizeof(expected));
     replacement=(expected & ~uint64_t{0xffff}) | uint64_t{0x9090};
     uint64_t current{};
     if(!value(word,current) || current!=expected) return false;
@@ -133,10 +135,6 @@ void __fastcall update_hook(uintptr_t root) {
     if(frame<=2 || frame%300==0) snapshot(root,frame);
 }
 
-bool matching_file(const wchar_t* path,const char* expected) {
-    char hash[65]{};
-    return mh067::Sha256File(path,hash) && std::strcmp(hash,expected)==0;
-}
 UiMode mounted_ui(const std::wstring& directory) {
     const std::wstring manifest=directory+L"dmm\\manifest.tsv";
     HANDLE f=CreateFileW(manifest.c_str(),GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,
@@ -174,7 +172,7 @@ DWORD WINAPI initialize(void*) {
     const std::wstring logPath=std::wstring(modulePath)+L".log";
     logfile=CreateFileW(logPath.c_str(),GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,
         CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);
-    log("Healthbar Visibility 6.3 / Steam 27279318");
+    log("Healthbar Visibility 6.6 / adaptive HUD and actor checks");
     const wchar_t* leaf=wcsrchr(exe,L'\\');
     if(!leaf || _wcsicmp(leaf+1,L"CrimsonDesert.exe")) {
         log("REFUSED: wrong executable name"); return 2;
@@ -182,28 +180,32 @@ DWORD WINAPI initialize(void*) {
     const std::wstring directory(exe,static_cast<size_t>(leaf-exe+1));
     const UiMode mode=mounted_ui(directory);
     if(mode==UiMode::unsupported) { log("REFUSED: mounted UI hashes not supported"); return 3; }
-    if(!matching_file(exe,gameHash)) { log("REFUSED: unsupported game build"); return 4; }
     installedMode=mode;
     log(mode==UiMode::single ? "MODE: Classic Single Target" : mode==UiMode::framed ? "MODE: Vanilla Multitarget" : "MODE: Caites Multitarget");
     base=reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));
-    if(!cd::loaded_image(gameImage) || !addresses.resolve(gameImage,cd::healthbar_plan)) {
-        log(addresses.failure);return 4;
+    if(!cd::loaded_image(gameImage) || !addresses.resolve(gameImage,sites::plan)) {
+        char detail[192]{};
+        std::snprintf(detail,sizeof(detail),"REFUSED: %s (site %u)",addresses.failure,addresses.failed_id);
+        log(detail);
+        return 4;
     }
-    UpdateRva=addresses.rva(0xedfc10);SlotRva=addresses.rva(0x59ea750);
-    HeadUpVtableRva=addresses.rva(0x59ec0e8);ContextRva=addresses.rva(0xedfdca);
-    WordRva=addresses.rva(0xedfdd0);
+    UpdateRva=addresses.rva(sites::Update);
+    SlotRva=addresses.rva(sites::Root)+36*sizeof(uintptr_t);
+    HeadUpVtableRva=addresses.rva(sites::Head);
+    ActorManagerSlot=addresses.rva(sites::ActorManagerSlot);
+    // The normalized update signature covers the full branch and its jump table.
+    ContextRva=UpdateRva+0x1cf;
+    WordRva=ContextRva+BranchInContext;
+    const uintptr_t gauge=addresses.rva(sites::Gauge);
     uintptr_t hideMethod{};
-    for(const auto& guard:deathGuards) {
-        uint8_t live[sizeof(guard.bytes)]{};
-        if(!read(base+guard.rva,live,sizeof(live)) || std::memcmp(live,guard.bytes,sizeof(live))) {
-            log("REFUSED: actor or gauge code differs");return 4;
-        }
+    if((WordRva&7) || !value(base+gauge+0x28,hideMethod) || hideMethod!=base+addresses.rva(sites::Hide)) {
+        log("REFUSED: HUD alignment or hide callback differs");
+        return 4;
     }
-    if(HeadUpVtableRva!=HeadType || !value(base+GaugeType+0x28,hideMethod) || hideMethod!=base+HideRva) {
-        log("REFUSED: gauge identity or hide callback differs");return 4;
-    }
-    death={reinterpret_cast<LookupActor>(base+LookupRva),reinterpret_cast<ReleaseActor>(base+ReleaseRva),
-           reinterpret_cast<HideGauge>(hideMethod),base+HeadType,base+GaugeType,game_predicate,actor_registry_ready};
+    death={reinterpret_cast<LookupActor>(base+addresses.rva(sites::Lookup)),
+           reinterpret_cast<ReleaseActor>(base+addresses.rva(sites::Release)),
+           reinterpret_cast<HideGauge>(hideMethod),base+HeadUpVtableRva,base+gauge,
+           game_predicate,actor_registry_ready};
 
     uint8_t bytes[sizeof(Context)]{},head[sizeof(UpdateHead)]{};
     uintptr_t slot{};

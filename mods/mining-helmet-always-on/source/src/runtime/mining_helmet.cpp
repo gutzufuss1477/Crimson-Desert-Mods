@@ -1,4 +1,4 @@
-#include "../../../../../tooling/native/mining_27279318.hpp"
+#include "../../../../../tooling/native/mining_27311695.hpp"
 namespace cd { inline Addresses mining_addresses; }
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
@@ -12,7 +12,6 @@ namespace cd { inline Addresses mining_addresses; }
 #include <cmath>
 #include <share.h>
 #include "../material/hash_core.hpp"
-#include "../material/build_guards.hpp"
 #include "range_values.hpp"
 #include "range_config.hpp"
 #include "group_range.hpp"
@@ -20,7 +19,7 @@ namespace cd { inline Addresses mining_addresses; }
 
 // Standalone build. No FullMode/ore_only/direct_bridge implementation linked.
 namespace auto34 {
-constexpr char Version[]="1.6.3-test";
+constexpr char Version[]="1.6.4";
 constexpr uint32_t On=1417341355,Off=652747463,MineKey=1001881;
 uintptr_t effectRegistrySlot{};
 constexpr size_t MaxTargets=2048;
@@ -466,8 +465,8 @@ bool exchange(Slot& slot,bool install) {
     return restored && changed;
 }
 bool install() {
-    // Effect handler's native lookup uses this registry on Steam 27279318.
-    effectRegistrySlot=base+0x70abc10;
+    // Resolve the registry from all eleven references in the effect handler.
+    effectRegistrySlot=base+cd::mining_addresses.rva(0xf3000001);
     for(const auto& s:slots) if(value<uintptr_t>(base+cd::mining_addresses.rva(static_cast<uint32_t>(s.rva)))!=base+cd::mining_addresses.rva(static_cast<uint32_t>(s.expected))) { log("slot_conflict"); return false; }
     lookupActor=reinterpret_cast<LookupFn>(base+cd::mining_addresses.rva(0x9964a0)); lookupPlayer=reinterpret_cast<PlayerFn>(base+cd::mining_addresses.rva(0x99cb40));
     modeOwner=reinterpret_cast<PlayerFn>(base+cd::mining_addresses.rva(0x19282d0)); releaseRef=reinterpret_cast<ReleaseFn>(base+cd::mining_addresses.rva(0x1613870));
@@ -543,9 +542,7 @@ DWORD WINAPI worker(void*) {
     if(!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|GET_MODULE_HANDLE_EX_FLAG_PIN,
         reinterpret_cast<LPCWSTR>(&worker),&pinned)) { status("pin_failed"); return 0; }
     char hash[65]{};
-    if(!mh067::Sha256File(exe,hash)) { status("hash_failed"); log("hash_failed"); return 0; }
-    log("build_identity","\"sha256\":\"%s\"",hash);
-    if(std::strcmp(hash,ExpectedSha)!=0) { status("unsupported_build"); log("unsupported_build"); return 0; }
+    if(mh067::Sha256File(exe,hash)) log("build_identity","\"sha256\":\"%s\"",hash);
     cd::Image image;
     if(!cd::loaded_image(image) || !cd::mining_addresses.resolve(image,cd::mining_plan)) {
         status("resolver_refused");

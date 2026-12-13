@@ -1,13 +1,10 @@
-Steelheart Horseshoes - 20 Stamina Regen
-Version 16 | Crimson Desert 2.07.00 | Steam build 27279318
+Steelheart Horseshoes - 20 Stamina Regen 17 | Crimson Desert | Steam build 27311695
 
-With the game closed, disable the previous Steelheart data mod in DMM.
-Import this ZIP, enable Steelheart Horseshoes under ASI Mods, mount and
-start the game. An active ASI loader is required. Equip the Steelheart
-Horseshoes and compare horse stamina recovery with the shoes removed.
+Equipping Steelheart Horseshoes sets their stamina regeneration buff level from 4 to 20. Supports the base game and DLC.
 
-The plugin sets the Steelheart equipment buff level from 4 to 20 as the
-game loads the item. Base game and DLC use the same plugin. For diagnostics
-see bin64/SteelheartHorseshoes.log after loading your save and equipping the
-shoes. The plugin checks the game build at startup. To uninstall, disable
-it in DMM, mount and restart the game.
+Close the game, unmount and remove the previous edition.
+Disable any older Steelheart data mod. Import this ZIP in DMM under ASI Mods and enable Steelheart Horseshoes. Equip the horseshoes to test. See bin64/SteelheartHorseshoes.log for status.
+Mount and restart the game.
+
+The plugin checks the game functions it uses at startup. Small updates that move those functions can remain compatible.
+Blablup / gutzufuss1477

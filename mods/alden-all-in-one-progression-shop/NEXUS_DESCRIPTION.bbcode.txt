@@ -1,12 +1,12 @@
-[b]Alden Shop DLC 17.4.17 / No DLC 17.3.14[/b]
-Crimson Desert 2.07.00, Steam build 27279318. Use DMM 5.6.0 or later for the shop data and category labels. The DLC edition was tested in game. The base-game edition passed catalog and helper checks.
+[b]Alden Shop DLC 17.4.18 / No DLC 17.3.15[/b]
+Crimson Desert, Steam build 27311695. Use DMM 5.6.0 or later. Both editions include an updated category helper for tabs and 1 Copper prices. The helper can now work alongside Steelheart v17 in either load order.
 
 [url=https://ko-fi.com/gutzufuss]Support my mods on Ko-fi[/url] — optional support helps me keep making updates.
 
 [b]Choose one complete package[/b]
 [list]
-[*][b]DLC 17.4.17[/b] requires Charting the Unknown. It includes 839 offers across nine categories plus All, including 234 expansion offers.
-[*][b]No DLC 17.3.14[/b] includes 605 base-game offers across eight categories plus All. You can use it with the expansion installed.
+[*][b]DLC 17.4.18[/b] requires Charting the Unknown. It includes 839 offers across nine categories plus All, including 234 expansion offers.
+[*][b]No DLC 17.3.15[/b] includes 605 base-game offers across eight categories plus All. You can use it with the expansion installed.
 [/list]
 Each ZIP includes the shop and its matching Alden Category Tabs helper.
 
@@ -26,10 +26,10 @@ Requires an x64 ASI loader, DMM runtime and the [url=https://aka.ms/vc14/vc_redi
 [/list]
 
 [b]Prices and compatibility[/b]
-Opening Alden sets the catalog item prices for the rest of that game session. Other shops using the same item prices can reflect the change. Of Alden's 40 original offers, 31 keep their regular prices. A conflicting item price or unknown catalog layout can stop the helper from applying its edits. Mods replacing the same shop UI or trader record need a compatibility check. The helper verifies the executable and UI for this build. Later game updates may require a new download.
+Opening Alden sets the catalog item prices for the rest of that game session. Other shops using the same item prices can reflect the change. Of Alden's 40 original offers, 31 keep their regular prices. A conflicting item price or unknown catalog layout can stop the helper from applying its edits. Mods replacing the same shop UI or trader record need a compatibility check. The helper checks the game functions it uses and verifies the shop UI. Small patches that move those functions can remain compatible. A change to the UI, catalog or game logic may require another update.
 
 [b]Compatibility and support[/b]
-The category helper reads the 2.07 shop layout. If the game rejects the added controls, it retries the original shop screen. For a problem report, include your game build, DMM version, active shop or UI mods, mount log and Alden Category Tabs.asi.log.
+If the game rejects the added controls, it retries the original shop screen. For a problem report, include your game build, DMM version, active shop or UI mods, mount log and Alden Category Tabs.asi.log.
 
 [b]Special thanks[/b]
 Thanks to the two community members who made the DLC available to me for building and testing this update.

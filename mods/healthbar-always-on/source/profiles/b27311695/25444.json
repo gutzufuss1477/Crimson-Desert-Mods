@@ -1,0 +1,83 @@
+{
+  "kind": "healthbar",
+  "previousSha256": "365a475a49aa9a7a18e3053748496dbdc3911d9988c57db3a2e7605d4899bc0b",
+  "readme": "Healthbar - Classic Single Target 6.6 | Crimson Desert | Steam build 27311695\r\n\r\nOne framed bar for the selected target. Bars clear when enemies die. Steam build 27311695.\r\n\r\nClose the game, unmount and remove the previous edition.\r\nImport one complete Healthbar ZIP into DMM 5.6.0. Enable your chosen style under Mods and Healthbar Visibility under ASI Mods.\r\nMount and restart the game.\r\n\r\nThe plugin checks the game functions it uses at startup. Small updates that move those functions can remain compatible.\r\nBlablup / gutzufuss1477\r\n",
+  "members": {
+    "Healthbar Visibility.asi": "ae6834fd6a96536d1093bb0837bb83752a4c4d2ffd479840304bb392a7d5d583",
+    "Healthbar.json": "71f79961dda55d9de492a93ab49921318b0433a8001b8284cfb55ea9bf11036a",
+    "LICENSE.txt": "aaf1b006638e708a293e8e37297e977126aada006cd718b2937e8fc86d97be34",
+    "README.txt": "b416a79b987bf68e1ebea065a3de69f7fd43593c1e2231e115ec0b8bc3fee1f8",
+    "files/0012/ui/bin__/subtitletagview_component_game.uibinary": "3e7fcbb9d606b20b875dee9dabebe117dabdfa56dc62bae2764edd3f158dcd5f",
+    "files/0012/ui/bin__/subtitletagview_game.uibinary": "75393678fab17719e188522b5ead7888051069fd65fcfd1191d37421593e0fc2",
+    "files/0012/ui/xml/gamemain/play/subtitletagview.html": "6e615c74052522c794087683cd248a5e9bad657ea7d48f1a0219c968519fab15"
+  },
+  "date": [
+    2026,
+    12,
+    13,
+    12,
+    0,
+    0
+  ],
+  "manifest": {
+    "format": 3,
+    "format_minor": 1,
+    "modinfo": {
+      "title": "Healthbar - Classic Single Target",
+      "version": "6.6",
+      "author": "Blablup",
+      "description": "One framed bar for the selected target. Bars clear when enemies die. Steam build 27311695."
+    },
+    "targets": [
+      {
+        "file": "skill.pabgb",
+        "intents": [
+          {
+            "op": "list_union",
+            "key": 1201,
+            "entry": "Passive_Player_BasicSkill",
+            "field": "buff_level_list[0]",
+            "new": [
+              {
+                "absent_flag": 0,
+                "base": {
+                  "asset_path": "생명 UI가 보여지는 버프",
+                  "by132": 3,
+                  "by58": 0,
+                  "by68": 0,
+                  "by69": 0,
+                  "carray_u16": [],
+                  "carray_u32": [],
+                  "category": 0,
+                  "flags_a": 0,
+                  "flags_b": 2,
+                  "id": 0,
+                  "lookup_88": 3938836851,
+                  "lookup_90": 3938836851,
+                  "lookup_a_60": null,
+                  "lookup_b_62": 0,
+                  "lookup_c_64": 0,
+                  "lookup_d_66": 0,
+                  "name_id": 1581665643,
+                  "qword_a": 0,
+                  "qword_b": 0,
+                  "qword_c": 0,
+                  "tag": 17,
+                  "u32_at128": 0,
+                  "u32_at136": 0,
+                  "u32_at72": 0,
+                  "u32_at76": 0,
+                  "u32_at80": 0,
+                  "u32_at84": 0
+                },
+                "variant": {
+                  "type": "VoidPassiveBuffData"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,3 +1,7 @@
+## 13 December 2026 · Steam 27311695
+
+Only Steelheart changes in this release. Version 17 raises the equipped stamina regeneration buff from level 4 to 20. Keep your existing All Stats v17 or Speed Only v17 plugin.
+
 ## 10 December 2026 · Steam 27279318
 
 All Stats v17 and Speed Only v17 update the mount gauges. Steelheart v16 now uses an ASI to set the equipped stamina buff from 4 to 20. Disable the previous Steelheart data mod when updating.

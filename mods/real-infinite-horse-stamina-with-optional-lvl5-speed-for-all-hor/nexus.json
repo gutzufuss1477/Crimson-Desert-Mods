@@ -6,22 +6,22 @@
   "nexusUrl": "https://www.nexusmods.com/crimsondesert/mods/2365",
   "pageVersion": "17",
   "sourceStatus": "published-release",
-  "sourceNote": "All Stats v17 and Speed Only v17 update the mount gauges. Steelheart v16 now uses an ASI to set the equipped stamina buff from 4 to 20. Disable the previous Steelheart data mod when updating.",
+  "sourceNote": "Only Steelheart changes in this release. Version 17 raises the equipped stamina regeneration buff from level 4 to 20. Keep your existing All Stats v17 or Speed Only v17 plugin.",
   "currentFiles": [
     {
-      "fileId": 26494,
-      "name": "Steelheart Horseshoes v16 - 20 Stamina Regen",
-      "version": "16",
+      "fileId": 27238,
+      "name": "Steelheart Horseshoes v17 - 20 Stamina Regen",
+      "version": "17",
       "category": "MAIN",
-      "steamBuild": "27279318",
-      "validation": "The in-game log confirmed the equipped buff definition changed from level 4 to 20.",
-      "sha256": "0adefa52befe1e0d59c2265048dd5f9f640c3776dcb66eace7ded09b529fe93a",
-      "bytes": 66710,
-      "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/2365?tab=files&file_id=26494",
+      "steamBuild": "27311695",
+      "validation": "The game log confirmed the change from level 4 to 20.",
+      "sha256": "b76613305d1ffab8edcd8b86dc418b694370790a8047e0b95f2b95ac08dd0907",
+      "bytes": 98159,
+      "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/2365?tab=files&file_id=27238",
       "nexusMd5SearchVerified": true,
       "nexusScanSha256Verified": true,
       "nexusSecurityScanStatus": "cleared",
-      "nexusScanCheckedOn": "2026-12-10"
+      "nexusScanCheckedOn": "2026-12-13"
     },
     {
       "fileId": 26495,
@@ -279,6 +279,21 @@
       "nexusMd5SearchVerified": true,
       "nexusScanSha256Verified": true,
       "nexusSecurityScanStatus": "cleared"
+    },
+    {
+      "fileId": 26494,
+      "name": "Steelheart Horseshoes v16 - 20 Stamina Regen",
+      "version": "16",
+      "category": "MAIN",
+      "steamBuild": "27279318",
+      "validation": "The in-game log confirmed the equipped buff definition changed from level 4 to 20.",
+      "sha256": "0adefa52befe1e0d59c2265048dd5f9f640c3776dcb66eace7ded09b529fe93a",
+      "bytes": 66710,
+      "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/2365?tab=files&file_id=26494",
+      "nexusMd5SearchVerified": true,
+      "nexusScanSha256Verified": true,
+      "nexusSecurityScanStatus": "cleared",
+      "nexusScanCheckedOn": "2026-12-10"
     }
   ],
   "dmmTestedVersion": "5.6.0",

@@ -1,0 +1,83 @@
+{
+  "kind": "healthbar",
+  "previousSha256": "e6c9d3f58efe9339c2198cb527907fa805f51935356959f30b099bfde832aadf",
+  "readme": "Healthbar - Caites Multitarget 6.6 | Crimson Desert | Steam build 27311695\r\n\r\nThin bars for multiple enemies. Bars clear when enemies die. Steam build 27311695.\r\n\r\nClose the game, unmount and remove the previous edition.\r\nImport one complete Healthbar ZIP into DMM 5.6.0. Enable your chosen style under Mods and Healthbar Visibility under ASI Mods.\r\nMount and restart the game.\r\n\r\nThe plugin checks the game functions it uses at startup. Small updates that move those functions can remain compatible.\r\nBlablup / gutzufuss1477\r\n",
+  "members": {
+    "Healthbar Visibility.asi": "ae6834fd6a96536d1093bb0837bb83752a4c4d2ffd479840304bb392a7d5d583",
+    "Healthbar.json": "02798e32e813b085af0e3cafab7bae0933979937aef350301b9faf9ba9ab638b",
+    "LICENSE.txt": "aaf1b006638e708a293e8e37297e977126aada006cd718b2937e8fc86d97be34",
+    "README.txt": "2174f4d6824ec1c75a2a02aff13f23c98294033b728a7715aced3f8c0330f75d",
+    "files/0012/ui/bin__/subtitletagview_component_game.uibinary": "cafd5eb9310293d6c6da016dd8a32ebde43e78af76e59df518ac3273d505e8ef",
+    "files/0012/ui/bin__/subtitletagview_game.uibinary": "66893f10bf95c50ca5bf44431b96a13e6050455df99d528af01b47f2ea03bb48",
+    "files/0012/ui/xml/gamemain/play/subtitletagview.html": "a71704fbab867fa1ce9b2c2860a7b766217c556ba2db345fa56edc017e206525"
+  },
+  "date": [
+    2026,
+    12,
+    13,
+    12,
+    0,
+    0
+  ],
+  "manifest": {
+    "format": 3,
+    "format_minor": 1,
+    "modinfo": {
+      "title": "Healthbar - Caites Multitarget",
+      "version": "6.6",
+      "author": "Blablup",
+      "description": "Thin bars for multiple enemies. Bars clear when enemies die. Steam build 27311695."
+    },
+    "targets": [
+      {
+        "file": "skill.pabgb",
+        "intents": [
+          {
+            "op": "list_union",
+            "key": 1201,
+            "entry": "Passive_Player_BasicSkill",
+            "field": "buff_level_list[0]",
+            "new": [
+              {
+                "absent_flag": 0,
+                "base": {
+                  "asset_path": "생명 UI가 보여지는 버프",
+                  "by132": 3,
+                  "by58": 0,
+                  "by68": 0,
+                  "by69": 0,
+                  "carray_u16": [],
+                  "carray_u32": [],
+                  "category": 0,
+                  "flags_a": 0,
+                  "flags_b": 2,
+                  "id": 0,
+                  "lookup_88": 3938836851,
+                  "lookup_90": 3938836851,
+                  "lookup_a_60": null,
+                  "lookup_b_62": 0,
+                  "lookup_c_64": 0,
+                  "lookup_d_66": 0,
+                  "name_id": 1581665643,
+                  "qword_a": 0,
+                  "qword_b": 0,
+                  "qword_c": 0,
+                  "tag": 17,
+                  "u32_at128": 0,
+                  "u32_at136": 0,
+                  "u32_at72": 0,
+                  "u32_at76": 0,
+                  "u32_at80": 0,
+                  "u32_at84": 0
+                },
+                "variant": {
+                  "type": "VoidPassiveBuffData"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

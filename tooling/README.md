@@ -1,3 +1,15 @@
+## Steam build 27311695
+
+Use an x64 MSVC toolchain. The following paths are relative to the repository root.
+
+- **Mount displays and Bank** — Use the existing build 27279318 instructions and inputs below. There are no changes to these three binaries.
+- **Steelheart** — Run `build.cmd` in the mount mod's `variants/steelheart-horseshoes/src` directory. It uses the shared MinHook sources from Mining Helmet. From that directory run `python make_test_fixture.py EXTRACTED_GROUPS equip-buffs.bin`, then `out/tests.exe PATH_TO_GAME_EXE equip-buffs.bin` to check the base-game and DLC horseshoe records.
+- **Mining Helmet** — Run source/src/build.cmd in the Mining Helmet mod directory.
+- **Healthbar** — Run source/native/build.cmd from the Healthbar mod. For each variant, run tooling/build_data_b27279318.py with --recipe pointing to its JSON in source/profiles/b27311695, --current pointing to clean extracted build 27311695 groups, --previous-game to the extracted 26949954 groups, --previous to the corresponding Healthbar 6.2 ZIP, --asi to Healthbar Visibility.asi and --output to the new ZIP. The recipe filenames identify the previous Nexus file IDs. Git must be available to merge the HUD markup.
+- **Alden** — Run source/native/prepare_b27311695.py with --variant regular or dlc, --ui pointing to the clean npcstorebuyview2_game.uibinary, --previous-fixtures pointing to the matching build 26776744 native fixtures, --minhook to the vendored MinHook source and --output to a build directory. Run build_runtime.cmd there. Then run tooling/build_data_b27279318.py with --recipe pointing to regular.json or dlc.json in source/profiles/b27311695, --current to clean extracted build 27311695 groups, --previous to archive 24946 or 24947 respectively, --asi to Alden Category Tabs.asi, --parser to a compatible dmm_parser.pyd and --output to the new ZIP. Install Python lz4 and use the Python version supported by the parser.
+
+The five data/UI ZIPs were reproduced byte-for-byte with the release binaries. The shared native resolver and the four current profiles are under tooling/native. The Alden preparation script copies its profile and resolver into the output directory. Mining Helmet embeds linker timestamps, so a local rebuild can have a different SHA-256.
+
 ## Crimson Desert 2.07.00 · Steam 27279318
 
 Use an x64 MSVC toolchain. The following paths are relative to the repository root.

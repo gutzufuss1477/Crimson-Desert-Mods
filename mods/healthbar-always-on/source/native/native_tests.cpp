@@ -17,7 +17,7 @@ int main() {
     auto page=static_cast<uint8_t*>(VirtualAlloc(nullptr,4096,MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE));
     require(page!=nullptr,"allocation");
     const size_t offset=128;
-    std::memcpy(page+offset,Context+(WordRva-ContextRva),8);
+    std::memcpy(page+offset,Context+BranchInContext,8);
     require(!patch_word(reinterpret_cast<uintptr_t>(page+offset+1)),"reject unaligned patch");
     auto saved=page[offset]; page[offset]^=1;
     require(!patch_word(reinterpret_cast<uintptr_t>(page+offset)),"reject mismatching guard");
