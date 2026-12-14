@@ -1,0 +1,19 @@
+/* Two rows in the existing gap above Alden's grid. Keep the native key guides clear. */
+.alden-category-bar { position: absolute; left: 0px; top: 472px; width: 770px; height: 90px; z-index: 25; }
+.alden-category-headers { position: absolute; left: 0px; top: 0px; width: 770px; height: 90px; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; }
+.alden-category-tab { position: relative; display: inline-block; box-sizing: border-box; height: 40px; margin-right: 4px; margin-bottom: 4px; background-color: #171612df; border-width: 1px; border-style: solid; border-color: #756345; }
+.alden-category-tab.cpp-checked { background-color: #534329f0; border-color: #dcc493; }
+.alden-category-tab.hover { background-color: #413722ee; border-color: #d8bf8e; }
+/* widths */
+.alden-tab-label { position: absolute; left: 0px; top: 0px; width: 100%; height: 23px; line-height: 23px; white-space: nowrap; text-align: center; font-size: 18px; color: #eee6d3; }
+.alden-tab-count { position: absolute; left: 0px; top: 22px; width: 100%; height: 16px; line-height: 16px; text-align: center; font-size: 15px; color: #b6aa92; }
+.alden-category-tab.cpp-checked .alden-tab-label { color: #ffe6b4; }
+.alden-category-tab.cpp-checked .alden-tab-count { color: #ead4ae; }
+.alden-tab-keygroup { position: absolute; left: 0px; top: 0px; width: 770px; height: 90px; }
+.alden-tab-prev { position: absolute; left: -38px; top: 4px; width: 32px; height: 32px; }
+.alden-tab-next { position: absolute; right: -34px; top: 4px; width: 32px; height: 32px; }
+.alden-category-bar #KeyGuideButtonTextWrap { display: none; }
+.alden-search { width: 96px; }
+.alden-search-label { position: absolute; left: 0px; top: 0px; width: 100%; height: 38px; line-height: 38px; font-size: 16px; color: #ffe6b4; text-align: center; white-space: nowrap; }
+.alden-search-edit { position: absolute; left: EDIT_LEFTpx; top: 44px; width: EDIT_WIDTHpx; height: 40px; z-index: 26; line-height: 38px; box-sizing: border-box; overflow: hidden; white-space: nowrap; background-color: #100f0cf2; border-width: 1px; border-style: solid; border-color: #d4b57e; padding-left: 7px; padding-right: 5px; color: #fff4db; font-size: 18px; }
+.alden-search-edit.hover { background-color: #342b1ee8; border-color: #ffe6b4; }

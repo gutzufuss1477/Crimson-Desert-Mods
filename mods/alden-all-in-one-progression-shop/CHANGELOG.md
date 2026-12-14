@@ -1,3 +1,9 @@
+## 14 December 2026 · Steam 27311695
+
+DLC 18.1.3 and No DLC 18.0.3 add in-game search by name or ID across all 15 text languages. Both editions add a separate Abyss III tab with 41 level III items. DLC adds 25 weapons alongside the 234 existing expansion offers.
+
+Click the text box to search within a category. From All, press Z once and release it to search the whole shop. Use F3 on Search to return to the field. Clear the field to remove the filter. Search uses keyboard and mouse. Category navigation still works with a controller.
+
 ## 13 December 2026 · Steam 27311695
 
 DLC 17.4.18 and No DLC 17.3.15 update the category and price helper. Choose the 839-offer DLC catalog or the 605-offer base catalog. Both versions work with Steelheart v17 in either load order.

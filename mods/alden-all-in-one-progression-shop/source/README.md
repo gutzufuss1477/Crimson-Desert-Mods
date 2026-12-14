@@ -1,3 +1,7 @@
+## Alden Shop 18 · Steam build 27311695
+
+[Build both editions from local inputs](search-18/README.md). The 17.x preparation script below provides the previous catalog and shop layouts.
+
 ## Build 27311695
 
 DLC 17.4.18 and No DLC 17.3.15 use native/prepare_b27311695.py and tooling/build_data_b27279318.py. [Build instructions](../../../tooling/README.md).

@@ -1,0 +1,36 @@
+[
+  {
+    "previous": 27236,
+    "mod": 2066,
+    "name": "Alden Shop No DLC 18.0.3",
+    "version": "18.0.3",
+    "archive": "Alden_Shop_No_DLC_18.0.3.zip",
+    "category": "OPTIONAL",
+    "sha256": "812ebce8f2d6bc3747ae177d9a9b790dd3fc617b61af447d569061dd9b30767f",
+    "bytes": 4754443,
+    "validation": "Verified 646 offers, 9555 localized names, both shop layouts and simulated DMM load orders.",
+    "fileId": 27523,
+    "scan": "cleared",
+    "md5": "277920ba2a7e3b7a31915ae04011becf",
+    "nexusScanSha256Verified": true,
+    "url": "https://www.nexusmods.com/crimsondesert/mods/2066?tab=files&file_id=27523",
+    "downloadSha256Verified": true
+  },
+  {
+    "previous": 27237,
+    "mod": 2066,
+    "name": "Alden Shop DLC 18.1.3",
+    "version": "18.1.3",
+    "archive": "Alden_Shop_DLC_18.1.3.zip",
+    "category": "MAIN",
+    "sha256": "c7bcef9d2f638cc4e0cd736d116b538afbd6da7052a17d75e14bf4f30af65660",
+    "bytes": 4825992,
+    "validation": "Verified 905 offers, 13440 localized names, both shop layouts and simulated DMM load orders.",
+    "fileId": 27524,
+    "scan": "cleared",
+    "md5": "840a0874e202155d552e79f4656f9bc1",
+    "nexusScanSha256Verified": true,
+    "url": "https://www.nexusmods.com/crimsondesert/mods/2066?tab=files&file_id=27524",
+    "downloadSha256Verified": true
+  }
+]

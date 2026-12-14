@@ -1,32 +1,40 @@
-[b]Alden Shop DLC 17.4.18 / No DLC 17.3.15[/b]
-Crimson Desert, Steam build 27311695. Use DMM 5.6.0 or later. Both editions include an updated category helper for tabs and 1 Copper prices. The helper can now work alongside Steelheart v17 in either load order.
+[b]Alden Shop DLC 18.1.3 / No DLC 18.0.3[/b]
+Find items by name or ID in Alden’s buy menu. All added offers cost 1 Copper each. Both editions add 41 level III Abyss Gears next to the original Abyss tab. The expansion edition also adds 25 weapons in a separate DLC Weapons tab.
 
 [url=https://ko-fi.com/gutzufuss]Support my mods on Ko-fi[/url] — optional support helps me keep making updates.
 
 [b]Choose one complete package[/b]
 [list]
-[*][b]DLC 17.4.18[/b] requires Charting the Unknown. It includes 839 offers across nine categories plus All, including 234 expansion offers.
-[*][b]No DLC 17.3.15[/b] includes 605 base-game offers across eight categories plus All. You can use it with the expansion installed.
+[*][b]DLC 18.1.3[/b] requires Charting the Unknown. It contains 905 offers, including the 234 existing expansion offers and 25 new weapons.
+[*][b]No DLC 18.0.3[/b] contains 646 base-game offers. You can also use it with the expansion installed.
 [/list]
-Each ZIP includes the shop and its matching Alden Category Tabs helper.
+Each ZIP includes the shop and its matching Alden Category Tabs helper for Steam build 27311695. Use DMM 5.6.0 or later.
 
-[b]Categories and prices[/b]
-Both versions: Abyss 94, Abyss Plans 93, Books 71, Recipes 95, Blueprints 121, Materials 41, Contracts 50 and Original 40, plus All. DLC adds its own tab with 234 expansion offers: 18 Abyss gears, 18 plans, 40 books, 19 recipes, 104 blueprints and 35 materials.
-Long Horn and Water remain under Materials, with 1 Copper prices and 999 merchant stock each; normal inventory stack limits are unchanged. All 40 DLC crafting/knowledge books remain at Alden. Tiered Abyss Gear stays at Tier I; higher tiers remain for crafting/synthesis.
-Unlocks and stock can affect which offers are available. The catalog excludes the obsolete wagon lantern blueprint.
+[b]How to search[/b]
+[list]
+[*]From All, press Z once to reach Search. You can also cycle through the tabs with Z and C. Release the key and start typing. Press F3 on Search to focus the field again.
+[*]To search just one category, select it and click the text box beside Search. Switching categories keeps your search text. Clear the field to remove the filter. Reopening the shop starts on All with an empty field.
+[*]Enter part of a name in any of the 15 game languages or an item ID. Try Destruction III, Zerstörung III, Zerstoerung III or 1002787. The search runs inside the game and uses keyboard and mouse. Controller users can still navigate the categories.
+[/list]
+The numbers on the category tabs show catalog totals. Your unlocks and remaining stock determine which offers are visible.
 
-Original preserves Alden's 40 native offers, stocks and unlock/restock conditions. 31 keep normal prices; nine items shared with the mod catalog are 1 Copper in both places, with separate stock records. Reopening resets All. Labels support all 15 game text languages. Use mouse tabs or the displayed keyboard/controller controls.
+[b]What Alden sells[/b]
+Both editions include Abyss (94), Abyss III (41), Abyss Plans (93), Books (71), Recipes (95), Blueprints (121), Materials (41), Contracts (50) and Original (40). The level I items remain available. Long Horn and Water have 999 merchant stock each. Normal inventory limits still apply.
+
+The DLC tab contains 18 Abyss Gears, 18 plans, 40 books, 19 recipes, 104 blueprints and 35 materials. DLC Weapons adds 25 weapons with one in stock per offer at the starting refinement level. Try Lumen Sword or item ID 1004316.
+
+Original retains Alden’s 40 standard offers and their stock and unlock conditions. Of these, 31 keep regular prices. The nine items also in the mod catalog cost 1 Copper in both places and have separate stock records.
 
 [b]Install or update in DMM[/b]
 Requires an x64 ASI loader, DMM runtime and the [url=https://aka.ms/vc14/vc_redist.x64.exe]Microsoft Visual C++ v14 x64 runtime[/url]. Choose the DLC file for the expansion catalog or No DLC for the base-game catalog. You can use No DLC with the expansion installed.
 [list=1]
 [*]Close the game and unmount in DMM. Remove the previous Alden edition, its old price component and its matching helper.
 [*]Import one complete ZIP. Enable the shop under Mods and the included Alden Category Tabs under ASI Mods.
-[*]Mount, restart and open Alden. Both categories and prices are provided by this install.
+[*]Mount, restart and open Alden. Open the buy menu to see the tabs and search field.
 [/list]
 
 [b]Prices and compatibility[/b]
-Opening Alden sets the catalog item prices for the rest of that game session. Other shops using the same item prices can reflect the change. Of Alden's 40 original offers, 31 keep their regular prices. A conflicting item price or unknown catalog layout can stop the helper from applying its edits. Mods replacing the same shop UI or trader record need a compatibility check. The helper checks the game functions it uses and verifies the shop UI. Small patches that move those functions can remain compatible. A change to the UI, catalog or game logic may require another update.
+Steelheart v17 works in either load order. Opening Alden sets the catalog item prices for the rest of that game session. Other shops using the same item prices can reflect the change. Of Alden's 40 original offers, 31 keep their regular prices. A conflicting item price or unknown catalog layout can stop the helper from applying its edits. Mods replacing the same shop UI or trader record need a compatibility check. The helper checks the game functions it uses and verifies the shop UI. Small patches that move those functions can remain compatible. A change to the UI, catalog or game logic may require another update.
 
 [b]Compatibility and support[/b]
 If the game rejects the added controls, it retries the original shop screen. For a problem report, include your game build, DMM version, active shop or UI mods, mount log and Alden Category Tabs.asi.log.
@@ -37,5 +45,5 @@ Thanks to the two community members who made the DLC available to me for buildin
 [b]Uninstall[/b]
 Close the game, unmount, disable/remove the shop and its category helper, then remount. Purchased items and spent money are not rolled back.
 
-Blablup / gutzufuss1477. Developed with AI assistance. MIT; MinHook license included.
+Blablup / gutzufuss1477. Developed with AI assistance. MIT. MinHook license included.
 [url=https://github.com/gutzufuss1477/Crimson-Desert-Mods]Source, release notes and checksums on GitHub[/url].

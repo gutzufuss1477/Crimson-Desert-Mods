@@ -4,13 +4,15 @@ Community mods by Blablup / gutzufuss1477 for **Crimson Desert**, Steam build **
 
 | Mod | Current release |
 |---|---|
-| [Alden Shop](mods/alden-all-in-one-progression-shop/) | DLC 17.4.18 · No DLC 17.3.15 |
+| [Alden Shop](mods/alden-all-in-one-progression-shop/) | DLC 18.1.3 · No DLC 18.0.3 |
 | [Mount stats and Steelheart](mods/real-infinite-horse-stamina-with-optional-lvl5-speed-for-all-hor/) | All Stats and Speed Only v17 · Steelheart v17 |
 | [Healthbar Always On](mods/healthbar-always-on/) | Classic Single Target, Vanilla Multitarget and Caites Multitarget v6.6 |
 | [Mining Helmet Always On](mods/mining-helmet-always-on/) | 1.6.4 |
 | [Bank Refresh](mods/faster-bank-refresh-gold-and-bonds/) | 1.4.3 |
 
-[Release notes, individual Nexus downloads and test results](releases/mods-b27311695.md) · [GitHub release](https://github.com/gutzufuss1477/Crimson-Desert-Mods/releases/tag/mods-b27311695) · [Checksums](releases/mods-b27311695-SHA256SUMS.txt).
+[Alden Shop 18 downloads and notes](releases/alden-18.1.3-18.0.3.md) · [Alden GitHub release](https://github.com/gutzufuss1477/Crimson-Desert-Mods/releases/tag/alden-18.1.3-18.0.3) · [Alden checksums](releases/alden-18.1.3-18.0.3-SHA256SUMS.txt)
+
+[Previous multi-mod release and test results](releases/mods-b27311695.md) · [GitHub release](https://github.com/gutzufuss1477/Crimson-Desert-Mods/releases/tag/mods-b27311695) · [Checksums](releases/mods-b27311695-SHA256SUMS.txt).
 
 ## Installation
 
