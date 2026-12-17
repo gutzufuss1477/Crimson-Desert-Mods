@@ -18,6 +18,46 @@ WEAPON_LABEL = dict(ara='أسلحة DLC', eng='DLC Weapons', fre='Armes DLC', ge
                        'zho-cn':'DLC武器','zho-tw':'DLC武器'})
 PREFIX = strings(['!cpp-none','alden-category-bar','inherit-pickable'])
 
+def refresh_labels(files, variant):
+    """Keep the current game's UI text and carry over only Alden's own labels."""
+    recipe = ROOT.parent / 'profiles/b27311695' / (variant + '.json')
+    keys = set(json.loads(recipe.read_text(encoding='utf8'))['labelKeys'])
+    paths = [BIN + 'localstringinfo.staticinfo' + suffix for suffix in ('header', 'body')]
+    prior_h, prior_b, _ = parser.named_to_legacy(*(files['files/' + p] for p in paths))
+    prior = parser.parse_table('localstringinfo', prior_b, prior_h)
+    additions = [r for r in prior if r['key'] in keys]
+    assert len(additions) == len(keys)
+    h, b, side = parser.named_to_legacy(*((RETAIL / p).read_bytes() for p in paths))
+    current = parser.parse_table('localstringinfo', b, h)
+    assert keys.isdisjoint(r['key'] for r in current)
+    header = bytearray(struct.pack('<H', len(current) + len(additions)) + h[2:])
+    body = bytearray(b)
+    for row in additions:
+        header.extend(struct.pack('<II', row['key'], len(body)))
+        body.extend(parser.serialize_table('localstringinfo', [row]))
+    packed = parser.named_from_legacy(bytes(header), bytes(body), side)
+    assert parser.named_to_legacy(*packed)[:2] == (bytes(header), bytes(body))
+    for path, data in zip(paths, packed):
+        files['files/' + path] = data
+
+    labels = {str(r['game_string']['index']) for r in additions}
+    assert len(labels) == len(keys)
+    for path, data in files.items():
+        if not path.endswith('.paloc'):
+            continue
+        clean = (RETAIL / path[6:]).read_bytes()
+        base = parser.parse_paloc_bytes(clean)
+        extra = [r for r in parser.parse_paloc_bytes(data) if r['string_key'] in labels]
+        assert labels == {r['string_key'] for r in extra} and len(extra) == len(labels)
+        assert labels.isdisjoint(r['string_key'] for r in base)
+        plain = parser.serialize_paloc(base + extra)
+        block = lz4.block.compress(plain, store_size=False)
+        prefix = bytearray(clean[:512])
+        struct.pack_into('<II', prefix, 9, len(block), len(plain))
+        files[path] = bytes(prefix) + block
+        assert parser.parse_paloc_bytes(files[path]) == base + extra
+
+
 def localize(files,dlc):
     path = 'files/'+BIN+'localstringinfo.staticinfo'
     h,b,extra = parser.named_to_legacy(files[path+'header'],files[path+'body'])

@@ -1,4 +1,4 @@
-## Alden Shop 18 · Steam build 27311695
+## Alden Shop 18 · Steam build 27471360
 
 [Build both editions from local inputs](search-18/README.md). The 17.x preparation script below provides the previous catalog and shop layouts.
 

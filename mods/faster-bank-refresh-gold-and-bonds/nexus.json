@@ -4,24 +4,25 @@
   "nexusGame": "crimsondesert",
   "nexusModId": 3669,
   "nexusUrl": "https://www.nexusmods.com/crimsondesert/mods/3669",
-  "pageVersion": "1.4.3",
+  "pageVersion": "1.4.4",
   "sourceStatus": "published-release",
-  "sourceNote": "Version 1.4.3 updates both timers for 2.07.00. The bank UI refreshes on its normal update cycle. Gold can briefly display dashes and a new bond can initially show seven days.",
+  "sourceNote": "Restored the gold and bond timers on Steam build 27471360. Your existing Bank_Refresh.ini settings still work. Both timers default to 15 in-game minutes.",
   "currentFiles": [
     {
-      "fileId": 26501,
-      "name": "Bank Refresh Gold and Bonds 1.4.3",
-      "version": "1.4.3",
+      "fileId": 28019,
+      "name": "Bank Refresh Gold and Bonds 1.4.4",
+      "version": "1.4.4",
       "category": "MAIN",
-      "steamBuild": "27279318",
-      "validation": "Gold refresh and the shortened bond timer observed in game.",
-      "sha256": "973cca0ec70fad07e0e6a347a40ef170d490c367939aa767bb7abba9ea03c794",
-      "bytes": 114586,
-      "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/3669?tab=files&file_id=26501",
+      "steamBuild": "27471360",
+      "validation": "Confirmed active in game. Tested gold and bond schedules, configuration and initialization.",
+      "sha256": "c8077ec53840e7a745a08c5d74481c774d0d1eb260420bda4331aa35b56e9c4f",
+      "bytes": 114741,
+      "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/3669?tab=files&file_id=28019",
       "nexusMd5SearchVerified": true,
+      "downloadSha256Verified": true,
       "nexusScanSha256Verified": true,
       "nexusSecurityScanStatus": "cleared",
-      "nexusScanCheckedOn": "2026-12-10"
+      "nexusScanCheckedOn": "2026-12-17"
     }
   ],
   "archivedFiles": [
@@ -128,7 +129,22 @@
       "nexusMd5SearchVerified": true,
       "nexusScanSha256Verified": true,
       "nexusSecurityScanStatus": "cleared"
+    },
+    {
+      "fileId": 26501,
+      "name": "Bank Refresh Gold and Bonds 1.4.3",
+      "version": "1.4.3",
+      "category": "MAIN",
+      "steamBuild": "27279318",
+      "validation": "Gold refresh and the shortened bond timer observed in game.",
+      "sha256": "973cca0ec70fad07e0e6a347a40ef170d490c367939aa767bb7abba9ea03c794",
+      "bytes": 114586,
+      "downloadUrl": "https://www.nexusmods.com/crimsondesert/mods/3669?tab=files&file_id=26501",
+      "nexusMd5SearchVerified": true,
+      "nexusScanSha256Verified": true,
+      "nexusSecurityScanStatus": "cleared",
+      "nexusScanCheckedOn": "2026-12-10"
     }
   ],
-  "dmmTestedVersion": "5.6.0"
+  "dmmTestedVersion": "5.6.4"
 }

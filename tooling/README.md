@@ -1,3 +1,10 @@
+## Steam build 27471360
+
+- **Alden Shop 18.1.4 and 18.0.4** — Follow the [Alden build guide](../mods/alden-all-in-one-progression-shop/source/search-18/README.md). The builder preserves the current game text in all 15 languages. Both ZIPs were reproduced byte for byte from local inputs.
+- **Bank Refresh 1.4.4** — Run `build.cmd` from `mods/faster-bank-refresh-gold-and-bonds/source/src` with x64 MSVC and the Windows SDK. It runs scheduling, hook and loader tests. The release ZIP contains the production Bank_Refresh.asi, the existing Bank_Refresh.ini, both licenses and installation notes.
+
+The other seven packages use the earlier builds below. Historical versions are available from their Git tags.
+
 ## Steam build 27311695
 
 Use an x64 MSVC toolchain. The following paths are relative to the repository root.

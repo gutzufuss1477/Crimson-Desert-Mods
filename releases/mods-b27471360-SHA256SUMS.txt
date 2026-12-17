@@ -1,0 +1,3 @@
+754f8cf02a99280e8532674ed4ec0ad654b52863824b9d94c8bcae3bc040e334  Alden_Shop_No_DLC_18.0.4.zip
+802482b70e56d45bbc3ef919effbcaf79386e1c430118a852ff41fe9383d1c6a  Alden_Shop_DLC_18.1.4.zip
+c8077ec53840e7a745a08c5d74481c774d0d1eb260420bda4331aa35b56e9c4f  Bank_Refresh_Gold_and_Bonds_1.4.4.zip

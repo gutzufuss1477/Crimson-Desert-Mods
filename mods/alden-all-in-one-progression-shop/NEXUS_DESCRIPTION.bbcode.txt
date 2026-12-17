@@ -1,14 +1,17 @@
-[b]Alden Shop DLC 18.1.3 / No DLC 18.0.3[/b]
+[b]Alden Shop DLC 18.1.4 / No DLC 18.0.4[/b]
 Find items by name or ID in Alden’s buy menu. All added offers cost 1 Copper each. Both editions add 41 level III Abyss Gears next to the original Abyss tab. The expansion edition also adds 25 weapons in a separate DLC Weapons tab.
 
 [url=https://ko-fi.com/gutzufuss]Support my mods on Ko-fi[/url] — optional support helps me keep making updates.
 
 [b]Choose one complete package[/b]
 [list]
-[*][b]DLC 18.1.3[/b] requires Charting the Unknown. It contains 905 offers, including the 234 existing expansion offers and 25 new weapons.
-[*][b]No DLC 18.0.3[/b] contains 646 base-game offers. You can also use it with the expansion installed.
+[*][b]DLC 18.1.4[/b] requires Charting the Unknown. It contains 905 offers, including 234 expansion offers and 25 DLC weapons.
+[*][b]No DLC 18.0.4[/b] contains 646 base-game offers. You can also use it with the expansion installed.
 [/list]
-Each ZIP includes the shop and its matching Alden Category Tabs helper for Steam build 27311695. Use DMM 5.6.0 or later.
+Each ZIP includes the shop and its matching Alden Category Tabs helper for Steam build 27471360. Use DMM 5.6.4 or later.
+
+[b]What changed[/b]
+Updated the category controls for Steam build 27471360. Both editions preserve 259 new UI entries in each of the 15 languages and use the corrected English item names for search. Stock IDs and prices stay the same.
 
 [b]How to search[/b]
 [list]
@@ -34,7 +37,7 @@ Requires an x64 ASI loader, DMM runtime and the [url=https://aka.ms/vc14/vc_redi
 [/list]
 
 [b]Prices and compatibility[/b]
-Steelheart v17 works in either load order. Opening Alden sets the catalog item prices for the rest of that game session. Other shops using the same item prices can reflect the change. Of Alden's 40 original offers, 31 keep their regular prices. A conflicting item price or unknown catalog layout can stop the helper from applying its edits. Mods replacing the same shop UI or trader record need a compatibility check. The helper checks the game functions it uses and verifies the shop UI. Small patches that move those functions can remain compatible. A change to the UI, catalog or game logic may require another update.
+Steelheart v17 works in either load order. Opening Alden sets the catalog item prices for the rest of that game session. Other shops using the same item prices can reflect the change. A conflicting item price or unknown catalog layout can stop the helper from applying its edits. Mods replacing the same shop UI or trader record need a compatibility check. The helper checks the game functions it uses and verifies the shop UI. Small patches that move those functions can remain compatible. A change to the UI, catalog or game logic may require another update.
 
 [b]Compatibility and support[/b]
 If the game rejects the added controls, it retries the original shop screen. For a problem report, include your game build, DMM version, active shop or UI mods, mount log and Alden Category Tabs.asi.log.

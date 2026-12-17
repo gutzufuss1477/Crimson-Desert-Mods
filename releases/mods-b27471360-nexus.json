@@ -1,0 +1,53 @@
+[
+  {
+    "previous": 27523,
+    "mod": 2066,
+    "name": "Alden Shop No DLC 18.0.4",
+    "version": "18.0.4",
+    "archive": "Alden_Shop_No_DLC_18.0.4.zip",
+    "category": "OPTIONAL",
+    "sha256": "754f8cf02a99280e8532674ed4ec0ad654b52863824b9d94c8bcae3bc040e334",
+    "bytes": 4890541,
+    "validation": "Verified 646 offers, 920 price fields, search across 15 languages and both supported shop layouts in local tests.",
+    "fileId": 28017,
+    "scan": "cleared",
+    "md5": "31bd41593412938b02925db94de56c46",
+    "nexusScanSha256Verified": true,
+    "url": "https://www.nexusmods.com/crimsondesert/mods/2066?tab=files&file_id=28017",
+    "downloadSha256Verified": true
+  },
+  {
+    "previous": 27524,
+    "mod": 2066,
+    "name": "Alden Shop DLC 18.1.4",
+    "version": "18.1.4",
+    "archive": "Alden_Shop_DLC_18.1.4.zip",
+    "category": "MAIN",
+    "sha256": "802482b70e56d45bbc3ef919effbcaf79386e1c430118a852ff41fe9383d1c6a",
+    "bytes": 4962100,
+    "validation": "The game validated 905 offers. Checked 1,244 price fields and search across 15 languages in local tests.",
+    "fileId": 28018,
+    "scan": "cleared",
+    "md5": "7c06ef84e873bd4f929ad33730e48f33",
+    "nexusScanSha256Verified": true,
+    "url": "https://www.nexusmods.com/crimsondesert/mods/2066?tab=files&file_id=28018",
+    "downloadSha256Verified": true
+  },
+  {
+    "previous": 26501,
+    "mod": 3669,
+    "name": "Bank Refresh Gold and Bonds 1.4.4",
+    "version": "1.4.4",
+    "archive": "Bank_Refresh_Gold_and_Bonds_1.4.4.zip",
+    "category": "MAIN",
+    "sha256": "c8077ec53840e7a745a08c5d74481c774d0d1eb260420bda4331aa35b56e9c4f",
+    "bytes": 114741,
+    "validation": "Confirmed active in game. Tested gold and bond schedules, configuration and initialization.",
+    "fileId": 28019,
+    "scan": "cleared",
+    "md5": "a2b17219752a820bb61e1c4cf2626b1b",
+    "nexusScanSha256Verified": true,
+    "url": "https://www.nexusmods.com/crimsondesert/mods/3669?tab=files&file_id=28019",
+    "downloadSha256Verified": true
+  }
+]

@@ -1,12 +1,12 @@
 """Build both Alden DMM release packages from the shared source and installed language files."""
 from inputs import *
 from catalog import build_catalog
-from ui import build_ui
+from ui import build_ui, refresh_labels
 import shutil
 import subprocess
 import pefile
 
-VERSIONS={'regular':'18.0.3','dlc':'18.1.3'}
+VERSIONS={'regular':'18.0.4','dlc':'18.1.4'}
 PLUGIN='Alden Category Tabs.asi'
 
 def build(variant,gear,weapons,names):
@@ -18,9 +18,10 @@ def build(variant,gear,weapons,names):
     shutil.copy2(ROOT/f'{variant}_profile.hpp',dest/'profile_generated.hpp')
     tooling=OUTPUT/'build/tooling/native'
     tooling.mkdir(exist_ok=True,parents=True)
-    shutil.copy2(ROOT/'alden_27311695.hpp',tooling)
+    shutil.copy2(ROOT/'alden_27471360.hpp',tooling)
     shutil.copy2(TOOLING/'native/resolver.hpp',tooling)
     files=package(variant)
+    refresh_labels(files,variant)
     stats=build_catalog(src,dest,files,variant,version,gear,weapons,names)
     build_ui(src,dest,files,stats,version)
     (dest/'version_generated.h').write_text(
@@ -50,10 +51,10 @@ def build(variant,gear,weapons,names):
     files[PLUGIN]=native
     title=json.loads(files['Alden Shop.json'])['modinfo']['title']
     info='Requires Charting the Unknown. Includes a separate tab for 25 DLC weapons.' if weapons else 'Base game catalog. Also usable with the expansion installed.'
-    files['README.txt']=f"""{title} {version} | Crimson Desert, Steam build 27311695
+    files['README.txt']=f"""{title} {version} | Crimson Desert, Steam build 27471360
 {stats['offers']} offers. {info}
 
-Use DMM 5.6.0 or later with the x64 ASI loader and the Visual C++ v14 x64 runtime.
+Use DMM 5.6.4 or later with the x64 ASI loader and the Visual C++ v14 x64 runtime.
 Close the game. Unmount and remove your previous Alden version in DMM.
 Import ONE full ZIP. Enable the shop under Mods and Alden Category Tabs
 under ASI Mods. Mount and restart the game.
@@ -78,7 +79,7 @@ Blablup / gutzufuss1477. See included licenses.
     with zipfile.ZipFile(tmp,'w') as z:
         for name,content in sorted(files.items()):
             assert '..' not in Path(name).parts and not Path(name).is_absolute()
-            z.writestr(zipfile.ZipInfo(name,(2026,12,14,0,0,0)),content,compress_type=zipfile.ZIP_DEFLATED)
+            z.writestr(zipfile.ZipInfo(name,(2026,12,17,12,0,0)),content,compress_type=zipfile.ZIP_DEFLATED)
     with zipfile.ZipFile(tmp) as z:
         assert z.testzip() is None and all(z.read(n)==v for n,v in files.items())
         assert set(z.namelist())==set(package(variant))

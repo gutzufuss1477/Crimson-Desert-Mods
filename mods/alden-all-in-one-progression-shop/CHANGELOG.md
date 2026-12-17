@@ -1,3 +1,7 @@
+## Alden Shop DLC 18.1.4 and No DLC 18.0.4 · 17 December 2026
+
+Updated the category controls for Steam build 27471360. Both editions preserve 259 new UI entries in each of the 15 languages and use the corrected English item names for search. Stock IDs and prices stay the same.
+
 ## 14 December 2026 · Steam 27311695
 
 DLC 18.1.3 and No DLC 18.0.3 add in-game search by name or ID across all 15 text languages. Both editions add a separate Abyss III tab with 41 level III items. DLC adds 25 weapons alongside the 234 existing expansion offers.

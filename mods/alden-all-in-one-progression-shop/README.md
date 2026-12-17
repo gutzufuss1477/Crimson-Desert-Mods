@@ -1,4 +1,4 @@
-## Alden Shop DLC 18.1.3 / No DLC 18.0.3
+## Alden Shop DLC 18.1.4 / No DLC 18.0.4
 
 Find items by name or ID in Alden’s buy menu. All added offers cost 1 Copper each. Both editions add 41 level III Abyss Gears next to the original Abyss tab. The expansion edition also adds 25 weapons in a separate DLC Weapons tab.
 
@@ -6,12 +6,18 @@ Find items by name or ID in Alden’s buy menu. All added offers cost 1 Copper e
 
 ## Choose one complete package
 
-- **DLC 18.1.3** requires Charting the Unknown. It contains 905 offers, including the 234 existing expansion offers and 25 new weapons.
-- **No DLC 18.0.3** contains 646 base-game offers. You can also use it with the expansion installed.
 
-Each ZIP includes the shop and its matching Alden Category Tabs helper for Steam build 27311695. Use DMM 5.6.0 or later.
+- **DLC 18.1.4** requires Charting the Unknown. It contains 905 offers, including 234 expansion offers and 25 DLC weapons.
+- **No DLC 18.0.4** contains 646 base-game offers. You can also use it with the expansion installed.
+
+Each ZIP includes the shop and its matching Alden Category Tabs helper for Steam build 27471360. Use DMM 5.6.4 or later.
+
+## What changed
+
+Updated the category controls for Steam build 27471360. Both editions preserve 259 new UI entries in each of the 15 languages and use the corrected English item names for search. Stock IDs and prices stay the same.
 
 ## How to search
+
 
 - From All, press Z once to reach Search. You can also cycle through the tabs with Z and C. Release the key and start typing. Press F3 on Search to focus the field again.
 - To search just one category, select it and click the text box beside Search. Switching categories keeps your search text. Clear the field to remove the filter. Reopening the shop starts on All with an empty field.
@@ -30,6 +36,7 @@ Original retains Alden’s 40 standard offers and their stock and unlock conditi
 ## Install or update in DMM
 
 Requires an x64 ASI loader, DMM runtime and the [Microsoft Visual C++ v14 x64 runtime](https://aka.ms/vc14/vc_redist.x64.exe). Choose the DLC file for the expansion catalog or No DLC for the base-game catalog. You can use No DLC with the expansion installed.
+
 1. Close the game and unmount in DMM. Remove the previous Alden edition, its old price component and its matching helper.
 2. Import one complete ZIP. Enable the shop under Mods and the included Alden Category Tabs under ASI Mods.
 3. Mount, restart and open Alden. Open the buy menu to see the tabs and search field.
@@ -37,7 +44,7 @@ Requires an x64 ASI loader, DMM runtime and the [Microsoft Visual C++ v14 x64 ru
 
 ## Prices and compatibility
 
-Steelheart v17 works in either load order. Opening Alden sets the catalog item prices for the rest of that game session. Other shops using the same item prices can reflect the change. Of Alden's 40 original offers, 31 keep their regular prices. A conflicting item price or unknown catalog layout can stop the helper from applying its edits. Mods replacing the same shop UI or trader record need a compatibility check. The helper checks the game functions it uses and verifies the shop UI. Small patches that move those functions can remain compatible. A change to the UI, catalog or game logic may require another update.
+Steelheart v17 works in either load order. Opening Alden sets the catalog item prices for the rest of that game session. Other shops using the same item prices can reflect the change. A conflicting item price or unknown catalog layout can stop the helper from applying its edits. Mods replacing the same shop UI or trader record need a compatibility check. The helper checks the game functions it uses and verifies the shop UI. Small patches that move those functions can remain compatible. A change to the UI, catalog or game logic may require another update.
 
 ## Compatibility and support
 
@@ -54,4 +61,4 @@ Close the game, unmount, disable/remove the shop and its category helper, then r
 Blablup / gutzufuss1477. Developed with AI assistance. MIT. MinHook license included.
 [Source, release notes and checksums on GitHub](https://github.com/gutzufuss1477/Crimson-Desert-Mods).
 
-[Downloads, release notes and checksums](../../releases/alden-18.1.3-18.0.3.md)
+[Downloads, release notes and checksums](../../releases/mods-b27471360.md)
